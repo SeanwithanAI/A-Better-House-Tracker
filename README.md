@@ -4,7 +4,7 @@
 
 **Floor Plans & In-Wall Map: know where every cable, wire, pipe and stud is before you drill**
 
-![Version](https://img.shields.io/badge/version-2026--12--26_mk1-0E7490)
+![Version](https://img.shields.io/badge/version-2026--12--26_mk2-0E7490)
 ![Single file](https://img.shields.io/badge/single%20file-HTML-155E75)
 ![No account needed](https://img.shields.io/badge/no%20sign--up-required-334155)
 ![PageVault ready](https://img.shields.io/badge/PageVault-ready-2563eb)
@@ -26,6 +26,8 @@ A Better House Tracker is a map of what's behind your drywall. Draw or trace you
 ## Features
 
 - **Floor plans.** Draw walls with snapping and straight lines, or add a picture of your floor plan (PNG, JPG or SVG), set its scale from one known wall, and trace over it. Add room names and notes. Measure anything.
+- **Change the layout.** The **Rooms** tool works out the rooms from your walls and labels. Drag one room onto another to swap them, or drag a wall or type a size to resize one. The outside walls never move, rooms can be locked, and every change can be undone.
+- **Ask for a change.** Type “swap the office and bedroom” or “make the office 2 ft wider”. For bigger questions, copy the request to any AI and paste its reply back, or connect your own AI server such as Ollama. You see the result on the plan before anything is saved. Only that floor's room names, sizes and positions go with your request, and only if you use one of those AI options.
 - **Doors and windows.** Put doors, windows, patio (sliding) doors, barn doors, bifold closet doors, garage doors and open doorways on any wall. The plan shows each door's swing, the 3D view cuts real openings with glass, the wall view and drill check know where they are, and the Cost tab counts them.
 - **Outside mock-up.** The **Outside** tab builds a 3D picture of the outside from your walls, doors and windows, with a simple roof. Pick colors for the siding, roof, trim, front door and garage doors from swatches (or any color), set the roof pitch and overhang, turn it around, and save a picture. Gutters run along every eave, with downspouts where you put **Downspout** items on the plan (or at the corners); a downspout with a drain run shows a boot into the ground, and **Pop-up drain emitters** show in the yard.
 - **Every floor.** Basement, main floor, upstairs: each with its own level and ceiling height. Show the floor below faintly while you draw.
@@ -50,7 +52,7 @@ A Better House Tracker is a map of what's behind your drywall. Draw or trace you
 - **Layers** for network, conduit, electrical, low voltage, water, drain and vent, gas, HVAC, structure, appliances & fixtures, cabinets & counters, and furniture.
 - **Several houses.** Keep your current house and plan the next one. Duplicate a house to plan a remodel. **Add houses from a file** brings in a house someone shared with you (or one from a backup) without touching the ones you have.
 - **Undo and redo** for every change.
-- **Works on phones,** with a bottom tab bar, touch drawing and pinch to zoom.
+- **Works on phones,** with a bottom tab bar, touch drawing and pinch to zoom. Wide plans turn on their side to fill the screen.
 - **Day, Dark or Auto** appearance from the **⋯** menu.
 - **Backup and restore,** including floor plan images and 3D models, with undo if you restore the wrong file.
 - **Download app + data.** One click downloads a .zip with this version of the app, a backup of your data, and a short note on how to restore it.
@@ -89,7 +91,7 @@ Everything works offline. **How to use it** in the **⋯** menu has the full wal
 
 ## Opening the file on your devices
 
-**Easiest: the web link.** Open **[seanwithanai.github.io/A-Better-House-Tracker](https://seanwithanai.github.io/A-Better-House-Tracker/)** on any phone, tablet or computer. It's this same app, served by GitHub, and it always has the newest version. Nothing is sent anywhere: your data is saved in that browser on that device, just like the downloaded file. On iPhone or iPad, open it in Safari, tap **Share** (on iOS 26 and later, tap **•••** first), then **Add to Home Screen** to keep it like an app. On Android, use Chrome's **⋮ → Add to Home screen**.
+**Easiest: the web link.** Open **[seanwithanai.github.io/A-Better-House-Tracker](https://seanwithanai.github.io/A-Better-House-Tracker/)** on any phone, tablet or computer. It's this same app, served by GitHub, and it always has the newest version. Nothing is sent anywhere unless you connect an AI server yourself: your data is saved in that browser on that device, just like the downloaded file. On iPhone or iPad, open it in Safari, tap **Share** (on iOS 26 and later, tap **•••** first), then **Add to Home Screen** to keep it like an app. On Android, use Chrome's **⋮ → Add to Home screen**.
 
 Prefer to keep your own copy of the file? The steps below cover that.
 
@@ -121,7 +123,7 @@ The app is one self-contained `.html` file: no install, no account, nothing else
 
 ## Versioning
 
-Only the newest release is kept in the repo: `A-Better-House-Tracker-2026-12-26-mk1.html`. Each new release replaces it, and `docs/index.html` (what the web link opens) is updated to match. Your data isn't stored in the file, so moving to a new release keeps it (download a backup first to be safe).
+Only the newest release is kept in the repo: `A-Better-House-Tracker-2026-12-26-mk2.html`. Each new release replaces it, and `docs/index.html` (what the web link opens) is updated to match. Your data isn't stored in the file, so moving to a new release keeps it (download a backup first to be safe).
 
 Releases are named with their date. The first release of a day is just the date; later releases that same day add `mk1`, `mk2`, `mk3`… (the count starts over each day). The version is also shown inside the app.
 
@@ -129,6 +131,7 @@ Releases are named with their date. The first release of a day is just the date;
 
 | Version | Notes |
 |---|---|
+| **2026-12-26 mk2** | **Move and resize rooms.** New **Rooms** tool on the Plan tab (tap **✎ Edit** first): drag a room onto another to swap their names, furniture, appliances and cabinets, or drag a wall or type a size to resize. Outlets, jacks and cable ends in a wall move with it. Outside walls, doors, windows and stairs block changes that won't work. **Ask for a change** in plain words, with a preview before anything is saved; harder requests can go to any AI by copy and paste, or to your own AI server. **Bigger plan on phones:** wide plans turn on their side, and the rows of buttons above the plan take much less space. |
 | **2026-12-26 mk1** | **Walk-out basements on the Outside tab.** A lower level with an outside door is now drawn with its siding, door and windows on ground that slopes down to it, instead of being hidden as foundation. New **Site** setting (flat lot, or slope with a walk-out lower level), optional **lake** on the low side, and a **deck** at doors high above the ground. The view buttons read **Walk-out side** and **Uphill side** on a sloped lot. Also: the gap in the siding between stacked floors is closed, and wide windows and patio doors show their panels. |
 | **2026-12-19** | **Gutters and drains.** The Outside tab draws K-style gutters along every eave and downspouts (turn them off with **Gutters + downspouts**). New **Downspout** and **Pop-up drain emitter** items: put downspouts on the plan to choose where they go, and draw a drain run from a downspout to an emitter to pipe the water away underground (the Outside tab then shows a boot into the ground instead of a splash block). Both are priced on the Cost tab and come with upkeep reminders. |
 | **2026-12-16** | **Building later?** A new card on the Cost tab shows what the house would cost if you build in 1, 3 or 5 years, or a year you choose. Set how fast material and labor prices rise each year, or pick Slow (3%/3%), Expected (5%/4%) or Fast (8%/6%). Quotes grow at the average of the two. The projections are also in the CSV. |

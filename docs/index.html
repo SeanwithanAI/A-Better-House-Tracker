@@ -235,6 +235,30 @@ dialog form{display:flex;flex-direction:column;max-height:90vh;margin:0}
 
 .lockmsg{font-size:.82rem;color:var(--muted);background:var(--soft);border-radius:8px;padding:6px 10px;margin-bottom:8px}
 #insp :disabled{opacity:.75}
+.rmmsg{margin:10px 0 0;font-weight:600;font-size:.9rem}.rmmsg:empty{display:none}.badtxt{color:var(--bad)}
+.rmhr{border:0;border-top:1px solid var(--line);margin:16px 0 12px}
+#insp details .f+.f{margin-top:8px}
+.mobfloor{display:none}
+@media (max-width:700px){
+  .planwrap{display:flex;flex-direction:column}
+  .planwrap>*{min-width:0}
+  .planwrap .editor .canvasbox{height:calc(100dvh - var(--nav) - env(safe-area-inset-bottom) - 322px);min-height:400px}
+  .planwrap .tb1{padding:6px 0;gap:6px}
+  .planwrap #addFloor,.planwrap #floorSet,.planwrap .tb1>.spacer,.planwrap .tb2>.spacer,.planwrap .vlbl{display:none}
+  .planwrap #floorSeg{flex:1 1 0;min-width:0;flex-wrap:nowrap;overflow-x:auto}
+  .planwrap #toolBtns{flex:1 0 100%;flex-wrap:nowrap;overflow-x:auto;min-width:0;scrollbar-width:none;gap:6px}
+  .planwrap .tool{flex:none}
+  .planwrap .viewbar{order:1;flex-wrap:nowrap;overflow-x:auto;margin:0 0 6px;scrollbar-width:none}
+  .planwrap .viewbar .seg{overflow:visible;max-width:none;flex:none}
+  .planwrap .viewbar .btn{flex:none}
+  .planwrap .editor{order:2;margin-top:0!important}
+  .planwrap .laydet:not(.side .laydet){order:3}
+  .planwrap .mobfloor{display:flex;order:4;margin:4px 0 10px}
+  .planwrap .tb2{padding-bottom:6px}
+  .planwrap #toolOpts{flex:1 1 100%;overflow-x:auto}
+  .planwrap #toolOpts .muted{white-space:normal;font-size:.82rem}
+  .planwrap.locked .tb2,.planwrap.roomsy .tb2 .toolopts:not(#toolOpts){display:none}
+}
 
 .optrow{display:flex;gap:8px;align-items:baseline;flex-wrap:wrap;padding:4px 0}
 .optin .cin{font-size:.75rem;width:100%;max-width:260px;margin-top:3px;opacity:.85}
@@ -245,7 +269,7 @@ dialog form{display:flex;flex-direction:column;max-height:90vh;margin:0}
 <header class="top">
   <div class="wrap">
     <div class="topbar">
-      <div class="brand"><svg class="logo" viewBox="0 0 40 40" width="38" height="38" aria-hidden="true"><defs><linearGradient id="lg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#22b8d6"/><stop offset="1" stop-color="#0e7490"/></linearGradient></defs><rect width="40" height="40" rx="10" fill="url(#lg)"/><path d="M8 20 20 10l12 10v11a1 1 0 0 1-1 1H9a1 1 0 0 1-1-1z" fill="none" stroke="#fff" stroke-width="2.4" stroke-linejoin="round"/><path d="M14 32V24h4" fill="none" stroke="#fde68a" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/><circle cx="25" cy="24" r="2.6" fill="#fde68a"/><path d="M18 24h4.4" stroke="#fde68a" stroke-width="2.2" stroke-linecap="round"/></svg><div class="bname"><span class="nm">A Better House Tracker</span><small>Floor Plans &amp; In-Wall Map</small><small class="by">by SeanwithanAI</small></div><span class="ver">v<span class="selfVer">2026-12-26 mk1</span></span></div>
+      <div class="brand"><svg class="logo" viewBox="0 0 40 40" width="38" height="38" aria-hidden="true"><defs><linearGradient id="lg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#22b8d6"/><stop offset="1" stop-color="#0e7490"/></linearGradient></defs><rect width="40" height="40" rx="10" fill="url(#lg)"/><path d="M8 20 20 10l12 10v11a1 1 0 0 1-1 1H9a1 1 0 0 1-1-1z" fill="none" stroke="#fff" stroke-width="2.4" stroke-linejoin="round"/><path d="M14 32V24h4" fill="none" stroke="#fde68a" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/><circle cx="25" cy="24" r="2.6" fill="#fde68a"/><path d="M18 24h4.4" stroke="#fde68a" stroke-width="2.2" stroke-linecap="round"/></svg><div class="bname"><span class="nm">A Better House Tracker</span><small>Floor Plans &amp; In-Wall Map</small><small class="by">by SeanwithanAI</small></div><span class="ver">v<span class="selfVer">2026-12-26 mk2</span></span></div>
       <div class="housesel"><select id="houseSel" aria-label="House"></select></div>
       <span id="storeChip" class="deskonly"></span>
       <button class="iconbtn" id="undoBtn" title="Undo (Ctrl+Z)" aria-label="Undo">↶</button>
@@ -268,7 +292,7 @@ dialog form{display:flex;flex-direction:column;max-height:90vh;margin:0}
   </div>
 </header>
 <main class="wrap" id="main"></main>
-<div class="wrap"><p class="appinfo"><b>A Better House Tracker</b> · Floor Plans &amp; In-Wall Map · Version <span class="selfVer">2026-12-26 mk1</span> · by SeanwithanAI</p></div>
+<div class="wrap"><p class="appinfo"><b>A Better House Tracker</b> · Floor Plans &amp; In-Wall Map · Version <span class="selfVer">2026-12-26 mk2</span> · by SeanwithanAI</p></div>
 <nav class="bnav" id="bnav" role="tablist"></nav>
 <div id="toast" role="status" aria-live="polite"></div>
 <input type="file" id="fileIn" hidden>
@@ -343,7 +367,7 @@ async function downloadBundle(o){
 /* ================= A Better House Tracker =================
    Floor plans, studs, cable/wire/pipe runs and equipment for a house, in 2D and 3D.
    Everything is measured in inches internally. */
-const APP_NAME = 'A Better House Tracker', APP_VERSION = '2026-12-26 mk1', APP_BY = 'SeanwithanAI';   // bump the version with every update
+const APP_NAME = 'A Better House Tracker', APP_VERSION = '2026-12-26 mk2', APP_BY = 'SeanwithanAI';   // bump the version with every update
 const FILE_BASE = APP_NAME.replace(/ /g, '-');
 const KEY = 'housetracker.v1';
 
@@ -609,7 +633,7 @@ function snap(){ const h = H(); if(!h) return; if(UNDO.hid !== h.id){ UNDO.past 
   UNDO.past.push(JSON.stringify(h)); if(UNDO.past.length > 80) UNDO.past.shift(); UNDO.future = []; updUndo(); }
 function undo(){ const h = H(); if(!h || UNDO.hid !== h.id || !UNDO.past.length) return; UNDO.future.push(JSON.stringify(h)); swapHouse(JSON.parse(UNDO.past.pop())); toast('Undone'); }
 function redo(){ const h = H(); if(!h || UNDO.hid !== h.id || !UNDO.future.length) return; UNDO.past.push(JSON.stringify(h)); swapHouse(JSON.parse(UNDO.future.pop())); toast('Redone'); }
-function swapHouse(nh){ const i = S.houses.findIndex(h => h.id === nh.id); if(i >= 0) S.houses[i] = nh; SEL = null; save(); renderAll(); updUndo(); }
+function swapHouse(nh){ const i = S.houses.findIndex(h => h.id === nh.id); if(i >= 0) S.houses[i] = nh; SEL = null; RM.prop = RM.drag = null; RM.msg = ''; save(); renderAll(); updUndo(); }
 function updUndo(){ const h = H(), ok = h && UNDO.hid === h.id; const u = $('#undoBtn'), r = $('#redoBtn'); if(u) u.disabled = !(ok && UNDO.past.length); if(r) r.disabled = !(ok && UNDO.future.length); }
 /* change(): take an undo snapshot, run the edit, save and redraw */
 function change(fn, opts){ snap(); fn(); save(); if(!(opts && opts.quiet)) renderAll(); }
@@ -624,7 +648,7 @@ let CURSOR = null;       // last world position under the pointer
 const VIEWS = {};        // per floor: {x, y, s}  (s = screen px per inch)
 const TOOLS = [
   ['select', 'Select', 'V'], ['wall', 'Wall', 'W'], ['run', 'Run', 'R'], ['item', 'Item', 'I'],
-  ['opening', 'Door / window', 'O'], ['label', 'Label', 'T'], ['measure', 'Measure', 'M'], ['drill', 'Drill check', 'D']
+  ['opening', 'Door / window', 'O'], ['label', 'Label', 'T'], ['rooms', 'Rooms', 'B'], ['measure', 'Measure', 'M'], ['drill', 'Drill check', 'D']
 ];
 const WALL_TYPES = [['Interior 2×4 (4½")', 4.5], ['Exterior 2×6 (6½")', 6.5], ['Interior 2×6 (6½")', 6.5], ['Foundation (8")', 8], ['Foundation (10")', 10]];
 const TO = {wallT: 4.5, wallExt: false, runSpec: 'cat6', runZ: 'c', itemType: 'jack'};
@@ -643,10 +667,14 @@ function planBounds(f){
   if(x0 === Infinity){ x0 = 0; y0 = 0; x1 = 480; y1 = 360; }
   return {x0, y0, x1, y1};
 }
+/* turned: the plan's x runs down the screen and its y runs right to left */
+const wantTurn = b => isPhone() && b.x1 - b.x0 > (b.y1 - b.y0) * 1.15;
+const fromView = (v, X, Y) => v.turn ? {x:Y, y:-X} : {x:X, y:Y};
 function fitView(f){
-  const b = planBounds(f), box = $('#cbox'), W = box ? box.clientWidth : 800, Hh = box ? box.clientHeight : 600;
-  const pad = 48, s = clamp(Math.min((W - pad * 2) / Math.max(48, b.x1 - b.x0), (Hh - pad * 2) / Math.max(48, b.y1 - b.y0)), .05, 20);
-  return {s, x:(b.x0 + b.x1) / 2 - W / 2 / s, y:(b.y0 + b.y1) / 2 - Hh / 2 / s};
+  let b = planBounds(f); const turn = wantTurn(b), box = $('#cbox'), W = box ? box.clientWidth : 800, Hh = box ? box.clientHeight : 600;
+  if(turn) b = {x0:-b.y1, x1:-b.y0, y0:b.x0, y1:b.x1};
+  const pad = isPhone() ? 22 : 48, s = clamp(Math.min((W - pad * 2) / Math.max(48, b.x1 - b.x0), (Hh - pad * 2) / Math.max(48, b.y1 - b.y0)), .05, 20);
+  return {s, turn, x:(b.x0 + b.x1) / 2 - W / 2 / s, y:(b.y0 + b.y1) / 2 - Hh / 2 / s};
 }
 
 /* ---------- geometry ---------- */
@@ -689,8 +717,8 @@ function snapPt(p, prev, ev, opts = {}){
 function renderPlan(){
   const h = H(), f = FLOOR(h), m = $('#main');
   const floors = sortedFloors(h).reverse();
-  m.innerHTML = `
-  <div class="toolbar">
+  m.innerHTML = `<div class="planwrap${EDITING() ? '' : ' locked'}${TOOL === 'rooms' ? ' roomsy' : ''}">
+  <div class="toolbar tb1">
     <span class="seg" id="floorSeg">${floors.map(x => `<button data-floor="${x.id}" aria-pressed="${x.id === f.id}">${esc(x.name)}</button>`).join('')}</span>
     <button class="btn sm" id="addFloor">＋ Floor</button>
     <button class="btn sm ghost" id="floorSet">Floor settings</button>
@@ -698,7 +726,7 @@ function renderPlan(){
     <button class="btn sm${EDITING() ? ' pri' : ''}" id="editBtn" aria-pressed="${EDITING()}" title="${EDITING() ? 'Done editing: lock the plan so nothing moves by accident' : 'Unlock the plan to draw, move and change things'}">${EDITING() ? '✓ Done editing' : '✎ Edit'}</button>
     <span class="row" id="toolBtns">${TOOLS.filter(([k]) => EDITING() || VIEW_TOOLS.includes(k)).map(([k, l, key]) => `<button class="tool" data-tool="${k}" aria-pressed="${TOOL === k}">${l} <span class="k">${key}</span></button>`).join('')}</span>
   </div>
-  <div class="toolbar" style="padding-top:0">
+  <div class="toolbar tb2" style="padding-top:0">
     <div class="toolopts" id="toolOpts"></div>
     <span class="spacer"></span>
     <div class="toolopts">
@@ -716,7 +744,8 @@ function renderPlan(){
       <div class="overlay" id="ov"></div>
     </div>
     <aside class="side card" id="insp"></aside>
-  </div>`;
+  </div>
+  <div class="row mobfloor"><button class="btn sm" id="addFloor2">＋ Floor</button><button class="btn sm" id="floorSet2">Floor settings</button></div></div>`;
   renderToolOpts(); wirePlan(); drawPlan(); renderInspector();
 }
 function layerChecks(){
@@ -736,6 +765,7 @@ function renderToolOpts(){
   if(TOOL === 'wall') el.innerHTML = `<label>Wall <select id="optWallT">${WALL_TYPES.map(([l, t], i) => `<option value="${i}"${TO.wallT === t && (TO.wallExt === l.startsWith('Ext') || TO.wallExt === l.startsWith('Found')) ? ' selected' : ''}>${l}</option>`).join('')}</select></label><span class="muted">Click to place corners. Double-click or Done to finish.</span>`;
   else if(TOOL === 'run') el.innerHTML = `<label>Type <select id="optSpec">${specOptions(TO.runSpec)}</select></label><label>Height <select id="optZ">${heightPresets(f).map(([v, l]) => `<option value="${v}"${TO.runZ === v ? ' selected' : ''}>${l}</option>`).join('')}</select></label><span class="muted">Click an item to start or end on it. Change floor or height mid-run for a riser or drop.</span>`;
   else if(TOOL === 'item') el.innerHTML = `<label>Item <select id="optType">${typeOptions(TO.itemType)}</select></label><span class="muted">Click to place. Wall items snap into the nearest wall.</span>`;
+  else if(TOOL === 'rooms') el.innerHTML = `<span class="muted">${isPhone() ? 'Tap a room to change it. To drag rooms or walls, use a computer.' : 'Drag a room onto another to swap. Select one to resize it.'}</span>`;
   else if(TOOL === 'measure') el.innerHTML = `<span class="muted">Click two points to measure.</span>`;
   else if(TOOL === 'drill') el.innerHTML = `<span class="muted">Click on a wall where you want to drill or cut. Wall view gives an exact answer by height.</span>`;
   else if(TOOL === 'label') el.innerHTML = `<span class="muted">Click to place a room name or note.</span>`;
@@ -754,9 +784,12 @@ function renderToolOpts(){
 function setTool(t){
   if(!EDITING() && !VIEW_TOOLS.includes(t)) return;   // locked: only looking tools
   if(DRAW && t !== TOOL) finishDraw();
+  const rooms = (t === 'rooms') !== (TOOL === 'rooms');
   TOOL = t; MEAS = null; if(t !== 'drill') DRILL = null;
+  if(rooms){ SEL = null; CURSOR = null; RM.prop = RM.drag = null; RM.msg = ''; renderInspector(); }
   $$('#toolBtns .tool').forEach(b => b.setAttribute('aria-pressed', b.dataset.tool === t));
   const svg = $('#plan'); if(svg) svg.classList.toggle('sel', t === 'select');
+  const pw = $('.planwrap'); if(pw) pw.classList.toggle('roomsy', t === 'rooms');
   renderToolOpts(); drawPlan();
 }
 function setFloor(id){
@@ -770,11 +803,11 @@ function setFloor(id){
 /* ---------- drawing the plan (SVG, world units = inches) ---------- */
 function drawPlan(){
   const svg = $('#plan'); if(!svg) return;
-  const h = H(), f = FLOOR(h), v = view(f), W = svg.clientWidth || 800, Hh = svg.clientHeight || 600, s = v.s;
+  const h = shownHouse(), f = FLOOR(h), v = view(f), rooms = TOOL === 'rooms', spin = v.turn ? ' rotate(-90)' : '', W = svg.clientWidth || 800, Hh = svg.clientHeight || 600, s = v.s;
   const px = n => n / s;   // n screen pixels in world units
   const o = [];
   // grid
-  const x0 = v.x, y0 = v.y, x1 = v.x + W / s, y1 = v.y + Hh / s;
+  const [x0, y0, x1, y1] = v.turn ? [v.y, -v.x - W / s, v.y + Hh / s, -v.x] : [v.x, v.y, v.x + W / s, v.y + Hh / s];
   let step = 12; while(step * s < 10) step *= 5;
   const major = step * 10;
   const gl = (st, cls) => { let d = ''; for(let x = Math.floor(x0 / st) * st; x <= x1; x += st) d += `M${x} ${y0}V${y1}`; for(let y = Math.floor(y0 / st) * st; y <= y1; y += st) d += `M${x0} ${y}H${x1}`; return `<path d="${d}" stroke="var(${cls})" stroke-width="1" vector-effect="non-scaling-stroke" fill="none"/>`; };
@@ -797,7 +830,7 @@ function drawPlan(){
     o.push(`<line x1="${w.x1}" y1="${w.y1}" x2="${w.x2}" y2="${w.y2}" stroke="${sel ? 'var(--accent)' : 'var(--wall)'}" stroke-width="${w.t}" stroke-linecap="square" opacity="${half ? .35 : w.ext ? .95 : .78}"/>${half ? `<line x1="${w.x1}" y1="${w.y1}" x2="${w.x2}" y2="${w.y2}" stroke="var(--wall)" stroke-width="1" vector-effect="non-scaling-stroke"/>` : ''}`);
   }
   // studs
-  if(S.ui.showStuds && layerOn('structure') && s * 16 > 5){
+  if(S.ui.showStuds && layerOn('structure') && s * 16 > 5 && !rooms){
     for(const w of f.walls){
       const L = wallLen(w); if(L < 2) continue;
       const ang = Math.atan2(w.y2 - w.y1, w.x2 - w.x1) * 180 / Math.PI, d = (w.t || 4.5) - 1;
@@ -807,9 +840,9 @@ function drawPlan(){
   }
   o.push(drawOpenings(f, s));
   // labels
-  for(const l of f.labels){
+  for(const l of rooms ? [] : f.labels){   // the Rooms tool draws names on top of the furniture
     const sel = SEL && SEL.t === 'label' && SEL.id === l.id;
-    o.push(`<text x="${l.x}" y="${l.y}" font-size="${px(13 * (l.size || 1))}" text-anchor="middle" fill="${sel ? 'var(--accent)' : 'var(--muted)'}" font-weight="700" font-family="Barlow Condensed,Arial Narrow,sans-serif" letter-spacing=".04em" style="text-transform:uppercase">${esc(l.text)}</text>`);
+    o.push(`<text x="${l.x}" y="${l.y}" font-size="${px(13 * (l.size || 1))}" text-anchor="middle" fill="${sel ? 'var(--accent)' : 'var(--muted)'}" font-weight="700" font-family="Barlow Condensed,Arial Narrow,sans-serif" letter-spacing=".04em" style="text-transform:uppercase"${v.turn ? ` transform="rotate(-90 ${l.x} ${l.y})"` : ''}>${esc(l.text)}</text>`);
   }
   // 3D model outlines
   for(const mdl of h.models){ if(mdl.f !== f.id || mdl.show === false) continue; const b = MODELS.bounds(mdl); if(!b) continue;
@@ -818,11 +851,11 @@ function drawPlan(){
   // appliances and fixtures at real size, under the runs
   for(const it of [...h.items].sort((a, b) => (CAB_TYPES.includes(b.type) ? 1 : 0) - (CAB_TYPES.includes(a.type) ? 1 : 0))){
     if(it.f !== f.id || !FOOT[it.type]) continue; const t = ITYPE[it.type] || ITYPE.note; if(!layerOn(t.kind)) continue;
-    o.push(drawItemSVG(it, t, KIND[t.kind].color, SEL && SEL.t === 'item' && SEL.id === it.id, s));
+    o.push(drawItemSVG(it, t, KIND[t.kind].color, SEL && SEL.t === 'item' && SEL.id === it.id, s, spin));
   }
   // runs
   for(const r of h.runs){
-    const k = runKind(r); if(!layerOn(k)) continue;
+    const k = runKind(r); if(!layerOn(k) || rooms) continue;
     const col = runColor(r), sel = SEL && SEL.t === 'run' && SEL.id === r.id, under = r.location === 'Underground' || r.location === 'Exterior';
     let d = '';
     for(let i = 1; i < r.pts.length; i++){ const a = r.pts[i - 1], b = r.pts[i]; if(a.f === f.id && b.f === f.id && (a.x !== b.x || a.y !== b.y)) d += `M${a.x} ${a.y}L${b.x} ${b.y}`; }
@@ -836,16 +869,17 @@ function drawPlan(){
       const nb = [r.pts[i - 1], r.pts[i + 1]].filter(Boolean);
       const up = nb.some(q => q.f !== f.id && worldZ(q.f, q.z) > worldZ(p.f, p.z)), dn = nb.some(q => q.f !== f.id && worldZ(q.f, q.z) < worldZ(p.f, p.z));
       const drop = nb.some(q => q.f === f.id && q.x === p.x && q.y === p.y && q.z !== p.z);
-      if(up || dn) o.push(`<g transform="translate(${p.x} ${p.y}) scale(${1 / s})"><circle r="7" fill="var(--card)" stroke="${col}" stroke-width="2.5"/><text y="3.5" text-anchor="middle" font-size="9" font-weight="800" fill="${col}">${up && dn ? '↕' : up ? '▲' : '▼'}</text></g>`);
+      if(up || dn) o.push(`<g transform="translate(${p.x} ${p.y}) scale(${1 / s})${spin}"><circle r="7" fill="var(--card)" stroke="${col}" stroke-width="2.5"/><text y="3.5" text-anchor="middle" font-size="9" font-weight="800" fill="${col}">${up && dn ? '↕' : up ? '▲' : '▼'}</text></g>`);
       else if(drop) o.push(`<g transform="translate(${p.x} ${p.y}) scale(${1 / s})"><circle r="4.5" fill="${col}" stroke="var(--card)" stroke-width="1.5"/></g>`);
     }
     if(sel) r.pts.forEach((p, i) => { if(p.f === f.id) o.push(`<rect x="${p.x - px(5)}" y="${p.y - px(5)}" width="${px(10)}" height="${px(10)}" fill="var(--card)" stroke="var(--accent)" stroke-width="2" vector-effect="non-scaling-stroke" data-pt="${i}"/>`); });
   }
   // items
   for(const it of h.items){
-    if(it.f !== f.id || FOOT[it.type]) continue; const t = ITYPE[it.type] || ITYPE.note; if(!layerOn(t.kind)) continue;
-    o.push(drawItemSVG(it, t, KIND[t.kind].color, SEL && SEL.t === 'item' && SEL.id === it.id, s));
+    if(it.f !== f.id || FOOT[it.type] || rooms) continue; const t = ITYPE[it.type] || ITYPE.note; if(!layerOn(t.kind)) continue;
+    o.push(drawItemSVG(it, t, KIND[t.kind].color, SEL && SEL.t === 'item' && SEL.id === it.id, s, spin));
   }
+  if(rooms) o.push(drawRooms(f, s, v.turn));
   // selected wall handles
   if(SEL && SEL.t === 'wall'){ const w = f.walls.find(x => x.id === SEL.id); if(w) for(const [x, y] of [[w.x1, w.y1], [w.x2, w.y2]]) o.push(`<circle cx="${x}" cy="${y}" r="${px(6)}" fill="var(--card)" stroke="var(--accent)" stroke-width="2" vector-effect="non-scaling-stroke"/>`); }
   // drawing in progress
@@ -855,27 +889,27 @@ function drawPlan(){
     if(pts.length){
       const all = CURSOR ? pts.concat([CURSOR]) : pts;
       o.push(`<polyline points="${all.map(p => p.x + ',' + p.y).join(' ')}" fill="none" stroke="${col}" stroke-width="${DRAW.kind === 'wall' ? TO.wallT : px(3)}" stroke-opacity="${DRAW.kind === 'wall' ? .55 : 1}" stroke-linecap="square"/>`);
-      if(CURSOR && last){ const L = Math.hypot(CURSOR.x - last.x, CURSOR.y - last.y); if(L > 0) o.push(dimLabel((CURSOR.x + last.x) / 2, (CURSOR.y + last.y) / 2, fmtLen(L), s)); }
+      if(CURSOR && last){ const L = Math.hypot(CURSOR.x - last.x, CURSOR.y - last.y); if(L > 0) o.push(dimLabel((CURSOR.x + last.x) / 2, (CURSOR.y + last.y) / 2, fmtLen(L), s, spin)); }
     }
   }
-  if(CURSOR && TOOL !== 'select' && TOOL !== 'moveimg') o.push(`<g transform="translate(${CURSOR.x} ${CURSOR.y}) scale(${1 / s})"><circle r="4" fill="none" stroke="var(--accent)" stroke-width="2"/>${CURSOR.hit ? '<circle r="9" fill="none" stroke="var(--accent)" stroke-width="1.5"/>' : ''}</g>`);
+  if(CURSOR && TOOL !== 'select' && TOOL !== 'moveimg' && !rooms) o.push(`<g transform="translate(${CURSOR.x} ${CURSOR.y}) scale(${1 / s})"><circle r="4" fill="none" stroke="var(--accent)" stroke-width="2"/>${CURSOR.hit ? '<circle r="9" fill="none" stroke="var(--accent)" stroke-width="1.5"/>' : ''}</g>`);
   // measure
   if(MEAS && MEAS.length){
     const a = MEAS[0], b = MEAS[1] || CURSOR;
-    if(b){ o.push(`<line x1="${a.x}" y1="${a.y}" x2="${b.x}" y2="${b.y}" stroke="var(--info)" stroke-width="2" vector-effect="non-scaling-stroke" stroke-dasharray="6 4"/>`); o.push(dimLabel((a.x + b.x) / 2, (a.y + b.y) / 2, fmtLen(Math.hypot(b.x - a.x, b.y - a.y)), s)); }
+    if(b){ o.push(`<line x1="${a.x}" y1="${a.y}" x2="${b.x}" y2="${b.y}" stroke="var(--info)" stroke-width="2" vector-effect="non-scaling-stroke" stroke-dasharray="6 4"/>`); o.push(dimLabel((a.x + b.x) / 2, (a.y + b.y) / 2, fmtLen(Math.hypot(b.x - a.x, b.y - a.y)), s, spin)); }
   }
   if(DRILL && DRILL.f === f.id) o.push(`<g transform="translate(${DRILL.x} ${DRILL.y}) scale(${1 / s})"><circle r="10" fill="none" stroke="var(--bad)" stroke-width="2.5"/><path d="M-15 0H15M0 -15V15" stroke="var(--bad)" stroke-width="2"/></g>`);
-  svg.innerHTML = `<rect width="100%" height="100%" fill="var(--plan)"/><g transform="matrix(${s} 0 0 ${s} ${-v.x * s} ${-v.y * s})">${o.join('')}</g>`;
+  svg.innerHTML = `<rect width="100%" height="100%" fill="var(--plan)"/><g transform="matrix(${s} 0 0 ${s} ${-v.x * s} ${-v.y * s})${v.turn ? ' rotate(90)' : ''}">${o.join('')}</g>`;
   const ov = $('#ov'); if(ov) ov.textContent = (CURSOR ? 'x ' + fmtLen(CURSOR.x) + ' · y ' + fmtLen(CURSOR.y) + ' · ' : '') + f.name + (f.walls.length ? '' : ' · draw walls with the Wall tool, or add a floor plan image');
   const db = $('#drawbar'); if(db) db.classList.toggle('on', !!DRAW);
 }
-function dimLabel(x, y, txt, s){
+function dimLabel(x, y, txt, s, up = ''){
   const w = txt.length * 7 + 12;
-  return `<g transform="translate(${x} ${y}) scale(${1 / s})"><rect x="${-w / 2}" y="-20" width="${w}" height="18" rx="5" fill="var(--ink)"/><text y="-7" text-anchor="middle" font-size="11.5" font-weight="700" fill="var(--bg)" font-family="system-ui,sans-serif">${esc(txt)}</text></g>`;
+  return `<g transform="translate(${x} ${y}) scale(${1 / s})${up}"><rect x="${-w / 2}" y="-20" width="${w}" height="18" rx="5" fill="var(--ink)"/><text y="-7" text-anchor="middle" font-size="11.5" font-weight="700" fill="var(--bg)" font-family="system-ui,sans-serif">${esc(txt)}</text></g>`;
 }
 
 /* ---------- pointer handling ---------- */
-function toWorld(e){ const svg = $('#plan'), r = svg.getBoundingClientRect(), v = view(); return {x:v.x + (e.clientX - r.left) / v.s, y:v.y + (e.clientY - r.top) / v.s}; }
+function toWorld(e){ const svg = $('#plan'), r = svg.getBoundingClientRect(), v = view(); return fromView(v, v.x + (e.clientX - r.left) / v.s, v.y + (e.clientY - r.top) / v.s); }
 function zoomAt(cx, cy, k){ const v = view(), svg = $('#plan'), r = svg.getBoundingClientRect(); const wx = v.x + (cx - r.left) / v.s, wy = v.y + (cy - r.top) / v.s; v.s = clamp(v.s * k, .03, 40); v.x = wx - (cx - r.left) / v.s; v.y = wy - (cy - r.top) / v.s; drawPlan(); }
 function hitTest(p){
   const h = H(), f = FLOOR(h), s = view().s, tol = 8 / s;
@@ -887,7 +921,7 @@ function hitTest(p){
     for(let i = 1; i < r.pts.length; i++){ const a = r.pts[i - 1], b = r.pts[i]; if(a.f !== f.id || b.f !== f.id) continue; const d = distSeg(p.x, p.y, a.x, a.y, b.x, b.y).d; if(d < bd){ bd = d; best = {t:'run', id:r.id}; } }
     for(const q of r.pts) if(q.f === f.id && Math.hypot(q.x - p.x, q.y - p.y) < 8 / s && !best) best = {t:'run', id:r.id}; }
   if(best) return best;
-  for(const l of f.labels){ const w = (l.text.length * 7 + 10) * (l.size || 1) / s; if(Math.abs(p.x - l.x) < w / 2 && p.y < l.y + 4 / s && p.y > l.y - 16 * (l.size || 1) / s) return {t:'label', id:l.id}; }
+  for(const l of f.labels){ const w = (l.text.length * 7 + 10) * (l.size || 1) / s, [ax, ay] = view().turn ? [l.y - p.y, p.x - l.x] : [p.x - l.x, p.y - l.y]; if(Math.abs(ax) < w / 2 && ay < 4 / s && ay > -16 * (l.size || 1) / s) return {t:'label', id:l.id}; }
   const ho = hitOpening(f, p, s); if(ho) return ho;
   for(const w of f.walls){ const d = distSeg(p.x, p.y, w.x1, w.y1, w.x2, w.y2).d; if(d < w.t / 2 + 4 / s) return {t:'wall', id:w.id}; }
   for(const mdl of h.models){ if(mdl.f !== f.id || mdl.show === false) continue; const b = MODELS.bounds(mdl); if(b && pointInPoly(p, b)) return {t:'model', id:mdl.id}; }
@@ -899,8 +933,8 @@ let DRAG = null; const PTRS = new Map();
 function wirePlan(){
   const svg = $('#plan'); svg.classList.toggle('sel', TOOL === 'select');
   $('#floorSeg').onclick = e => { const b = e.target.closest('[data-floor]'); if(b) setFloor(b.dataset.floor); };
-  $('#addFloor').onclick = () => floorDialog(null);
-  $('#floorSet').onclick = () => floorDialog(FLOOR());
+  $('#addFloor').onclick = $('#addFloor2').onclick = () => floorDialog(null);
+  $('#floorSet').onclick = $('#floorSet2').onclick = () => floorDialog(FLOOR());
   $('#editBtn').onclick = () => { S.ui.editMode = !EDITING(); if(!EDITING()){ if(DRAW) finishDraw(); TOOL = VIEW_TOOLS.includes(TOOL) ? TOOL : 'select'; } save(); renderPlan(); toast(EDITING() ? 'Editing: you can draw, move and change things' : 'Locked: tap and drag only look around'); };
   $('#toolBtns').onclick = e => { const b = e.target.closest('[data-tool]'); if(b) setTool(b.dataset.tool); };
   $('#snapSel').onchange = e => { S.ui.snap = +e.target.value; save(); };
@@ -922,9 +956,10 @@ function wirePlan(){
 }
 function onDown(e){
   const svg = $('#plan'); svg.setPointerCapture(e.pointerId); PTRS.set(e.pointerId, {x:e.clientX, y:e.clientY});
-  if(PTRS.size === 2){ const [a, b] = [...PTRS.values()]; DRAG = {type:'pinch', d:Math.hypot(a.x - b.x, a.y - b.y), cx:(a.x + b.x) / 2, cy:(a.y + b.y) / 2, moved:true}; return; }
+  if(PTRS.size === 2){ RM.drag = null; const [a, b] = [...PTRS.values()]; DRAG = {type:'pinch', d:Math.hypot(a.x - b.x, a.y - b.y), cx:(a.x + b.x) / 2, cy:(a.y + b.y) / 2, moved:true}; return; }
   const p = toWorld(e), h = H(), f = FLOOR(h);
   if(e.button === 1 || e.button === 2 || (e.button === 0 && e.getModifierState && e.getModifierState(' '))){ DRAG = {type:'pan', sx:e.clientX, sy:e.clientY, v:{...view()}}; return; }
+  if(TOOL === 'rooms'){ DRAG = roomsDown(e, p); return; }
   DRAG = {type:'press', sx:e.clientX, sy:e.clientY, p, moved:false, ev:e};
   if(TOOL === 'select'){
     const hit = hitTest(p);
@@ -938,8 +973,10 @@ function onMove(e){
   if(DRAG && DRAG.type === 'pinch' && PTRS.size === 2){ const [a, b] = [...PTRS.values()], d = Math.hypot(a.x - b.x, a.y - b.y), cx = (a.x + b.x) / 2, cy = (a.y + b.y) / 2;
     v.x -= (cx - DRAG.cx) / v.s; v.y -= (cy - DRAG.cy) / v.s; zoomAt(cx, cy, d / DRAG.d); DRAG.d = d; DRAG.cx = cx; DRAG.cy = cy; return; }
   if(DRAG && Math.hypot(e.clientX - DRAG.sx, e.clientY - DRAG.sy) > 4) DRAG.moved = true;
+  if(DRAG && DRAG.type === 'rooms'){ roomsMove(DRAG, p, e); return; }
+  if(TOOL === 'rooms' && !DRAG) return;
   if(DRAG && DRAG.type === 'pan'){ if(DRAG.moved){ $('#plan').classList.add('panning'); v.x = DRAG.v.x - (e.clientX - DRAG.sx) / v.s; v.y = DRAG.v.y - (e.clientY - DRAG.sy) / v.s; drawPlan(); } return; }
-  if(DRAG && DRAG.type === 'img'){ const f = FLOOR(); if(!DRAG.snapped){ snap(); DRAG.snapped = true; } f.underlay.x = DRAG.ux + (e.clientX - DRAG.sx) / v.s; f.underlay.y = DRAG.uy + (e.clientY - DRAG.sy) / v.s; drawPlan(); return; }
+  if(DRAG && DRAG.type === 'img'){ const f = FLOOR(); if(!DRAG.snapped){ snap(); DRAG.snapped = true; } const m = fromView(v, (e.clientX - DRAG.sx) / v.s, (e.clientY - DRAG.sy) / v.s); f.underlay.x = DRAG.ux + m.x; f.underlay.y = DRAG.uy + m.y; drawPlan(); return; }
   if(DRAG && DRAG.type === 'press' && DRAG.hit && DRAG.moved){ if(EDITING()) startObjDrag(DRAG); else { DRAG.type = 'pan'; DRAG.v = {...v}; DRAG.click = false; } }   // locked: dragging an object pans instead
   if(DRAG && DRAG.type === 'obj'){ dragObj(DRAG, p, e); return; }
   // hover
@@ -954,6 +991,7 @@ function onUp(e){
   PTRS.delete(e.pointerId); $('#plan').classList.remove('panning');
   const d = DRAG; DRAG = null; if(!d) return;
   if(d.type === 'pinch'){ return; }
+  if(d.type === 'rooms'){ roomsUp(d, e); return; }
   if(d.type === 'pan'){ if(d.click && !d.moved){ SEL = null; renderInspector(); drawPlan(); } return; }
   if(d.type === 'img'){ if(d.moved) save(); return; }
   if(d.type === 'obj'){ save(); renderInspector(); drawPlan(); return; }
@@ -1069,6 +1107,8 @@ function lenInp(k, val, unit){ return `<input data-k="${k}" data-len="${unit || 
 function floorOpts(sel){ return sortedFloors().reverse().map(f => `<option value="${f.id}"${f.id === sel ? ' selected' : ''}>${esc(f.name)}</option>`).join(''); }
 function renderInspector(){
   const el = $('#insp'); if(!el) return; const h = H(), f = FLOOR(h);
+  if(TOOL === 'rooms'){ el.innerHTML = roomsPanelHTML(f); wireRooms(el); return; }
+  if(SEL && SEL.t === 'room') SEL = null;
   if(DRILL && TOOL === 'drill' && DRILL.f === f.id){ el.innerHTML = drillPlanHTML(); wireInspector(el); return; }
   if(!SEL){ el.innerHTML = floorPanelHTML(f); wireInspector(el); return; }
   if(SEL.t === 'wall'){ const w = f.walls.find(x => x.id === SEL.id); if(!w){ SEL = null; return renderInspector(); }
@@ -1216,7 +1256,7 @@ async function addUnderlay(f, file){
     const ref = await BLOB.put(file, file.name); BLOB.urls[ref] = url;
     const v = view(f), box = $('#cbox'), W = box ? box.clientWidth : 800;
     const old = f.underlay && f.underlay.ref;
-    change(() => { f.underlay = {ref, name:file.name, w, h:hh, ppi:w / 600, x:r2(v.x + 24 / v.s), y:r2(v.y + 24 / v.s), opacity:.5, rot:0}; });
+    change(() => { f.underlay = {ref, name:file.name, w, h:hh, ppi:w / 600, x:r2(fromView(v, v.x + 24 / v.s, v.y + 24 / v.s).x), y:r2(fromView(v, v.x + 24 / v.s, v.y + 24 / v.s).y), opacity:.5, rot:0}; });
     if(old && !allBlobRefs().has(old)) BLOB.remove(old);
     VIEWS[f.id] = fitView(f); drawPlan();
     toast('Image added. Next: Set scale using a wall you know the length of.', 5000);
@@ -2475,7 +2515,7 @@ const ICON = { // drawn in a 20×20 box around 0,0 in white on the item's colore
   note:'<path d="M0 6c-4 -5 -5 -7 -5 -9a5 5 0 0 1 10 0c0 2 -1 4 -5 9z"/><circle cy="-3" r="1.6" fill="#fff" stroke="none"/>',
   sensor:'<circle r="2" fill="#fff" stroke="none"/><path d="M-5 -2a6 6 0 0 0 0 4M5 -2a6 6 0 0 1 0 4"/>',
   lock:'<rect x="-4.5" y="-1" width="9" height="7" rx="1"/><path d="M-2.5 -1v-2.5a2.5 2.5 0 0 1 5 0v2.5"/>'};
-function drawItemSVG(it, t, col, sel, s){
+function drawItemSVG(it, t, col, sel, s, up = ''){
   const f = FOOT[it.type];
   if(f){
     if(CAB_TYPES.includes(it.type)) return drawCabSVG(it, sel ? 'var(--accent)' : col, sel ? 2.2 : 1.2, sel);
@@ -2484,7 +2524,7 @@ function drawItemSVG(it, t, col, sel, s){
     if(['well', 'softener', 'filter', 'hatch'].includes(it.type)) return drawWaterSVG(it, sel ? 'var(--accent)' : col, sel ? 2.2 : 1.2);
     const w = it.w || f[0], d = it.d || f[1], k = it.type, st = sel ? 'var(--accent)' : col, sw = sel ? 2.2 : 1.4;
     const ln = `stroke="${st}" stroke-width="${sw}" vector-effect="non-scaling-stroke" fill="none"`;
-    const flip = (+it.rot || 0) === 180 ? ' transform="rotate(180)"' : '';
+    const flip = ((+it.rot || 0) + (up ? 90 : 0)) % 360 === 180 ? ' transform="rotate(180)"' : '';
     const txt = (str, size, y) => `<text${flip} y="${y || size * .35}" text-anchor="middle" font-size="${size}" font-weight="700" fill="${st}" font-family="system-ui,sans-serif">${str}</text>`;
     let g = `<rect x="${-w / 2}" y="${-d / 2}" width="${w}" height="${d}" rx="1.5" fill="var(--card)" ${ln}/>`;
     if(k === 'fridge') g += `<path d="M0 ${-d / 2 + 4}V${d / 2}M-${w / 2} ${d / 2 - 3}H${w / 2}" ${ln}/>` + txt('REF', 7, -2);
@@ -2509,7 +2549,7 @@ function drawItemSVG(it, t, col, sel, s){
   const ic = ICON[it.type];
   const inner = ic ? `<g fill="none" stroke="#fff" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">${ic}</g>`
     : `<text y="3.4" text-anchor="middle" font-size="${t.ab.length > 2 ? 7.5 : 9}" font-weight="800" fill="#fff" font-family="system-ui,sans-serif">${esc(t.ab)}</text>`;
-  return `<g transform="translate(${it.x} ${it.y}) scale(${1 / s})">${sel ? '<circle r="16" fill="var(--accent)" fill-opacity=".25"/>' : ''}<circle r="11" fill="${col}" stroke="var(--card)" stroke-width="2"/>${inner}</g>`;
+  return `<g transform="translate(${it.x} ${it.y}) scale(${1 / s})${up}">${sel ? '<circle r="16" fill="var(--accent)" fill-opacity=".25"/>' : ''}<circle r="11" fill="${col}" stroke="var(--card)" stroke-width="2"/>${inner}</g>`;
 }
 function itemHit(it, p, s){
   const f = FOOT[it.type];
@@ -2892,12 +2932,13 @@ function houseDialog(hh){
 function helpDialog(){
   openDlg('How to use it', `<div class="stack help">
     <p><b>1. Floor plan.</b> On the Plan tab, open <i>Floor plan image</i> on the right to add a picture of your plan, then <i>Set scale</i> by clicking both ends of a wall you know the length of. Trace the walls with the <b>Wall</b> tool (or just draw them; snap and straight lines help). Use <b>＋ Floor</b> for the basement and upstairs.</p>
+    <p><b>Change the layout.</b> Tap <b>✎ Edit</b>, then <b>Rooms</b>. Drag a room onto another to swap them, or select one and drag a round handle to resize it. You can also type what you want, such as “make the office 2 ft wider”. Outside walls never move. On a phone, tap a room and use the panel under the plan.</p>
     <p><b>2. Equipment.</b> Pick the <b>Item</b> tool and a type (switch, jack, camera, outlet, panel, valve…). Wall items snap into the wall. Set the exact height in the panel on the right.</p>
     <p><b>3. Runs.</b> Pick the <b>Run</b> tool, a cable or pipe type and a height (ceiling, under the floor, outlet height…). Click an item to start on it, click along the path, and click another item to finish. To go to another floor, switch floors in the middle of the run: a riser is added. Changing the height while drawing adds a drop inside the wall.</p>
     <p><b>4. Look before you drill.</b> <b>Wall view</b> shows one wall from the front with its studs and everything in it. Tap a spot for a drill check. On the plan, the <b>Drill check</b> tool does the same from above.</p>
     <p><b>5. 3D.</b> The 3D tab shows it all at real heights. Make walls see-through, spread the floors apart, and add a 3D model (GLB, glTF, OBJ or STL) of the house from SketchUp, Blender or a phone scanning app.</p>
     <p><b>6. Next house.</b> Make a second house in the ⋯ menu and plan conduit and drops before the drywall goes up. Lists shows how many runs are easy to upgrade and what to buy.</p>
-    <p class="hint">Keys: V select · W wall · R run · I item · T label · M measure · D drill check · Enter finish · Esc cancel · Delete · Ctrl+Z undo. Drag empty space to pan; scroll or pinch to zoom. Hold Shift to draw at an angle, Alt to skip snapping.</p>
+    <p class="hint">Keys: V select · W wall · R run · I item · T label · B rooms · M measure · D drill check · Enter finish · Esc cancel · Delete · Ctrl+Z undo. Drag empty space to pan; scroll or pinch to zoom. Hold Shift to draw at an angle, Alt to skip snapping.</p>
     <p class="hint">Only what you map is shown. Plans and estimated studs can be off, so always check with a stud finder or wire detector before you drill.</p></div>`,
     [{label:'Close', val:'cancel', cls:'pri'}], null);
 }
@@ -3044,6 +3085,334 @@ function exampleHouse(){
   return h;
 }
 
+/* ================= rooms: swap, resize and ask for changes =================
+   The plan stores walls, not rooms. A room is a space with walls all the way around it, named by the label inside it.
+   ROOMS holds the rules and never touches the page: every change works on a copy of the house and throws a plain
+   message when it isn't possible, so a refused change leaves the plan as it was. Lengths are inches. */
+const ROOMS = (() => {
+  const GAP = 24;   // two facing walls can't get closer than this
+  const FIXED = ['stairs', 'wh', 'furnace', 'well', 'softener', 'filter', 'hatch'];   // stay put when rooms trade places
+  const OVERHEAD = ['hood', 'wallcab', 'closet', 'tv', 'microwave'];
+  const fail = m => { throw new Error(m); };
+  const copy = o => JSON.parse(JSON.stringify(o));
+  const flr = (h, fid) => h.floors.find(f => f.id === fid) || fail('That floor is gone.');
+  const inside = (x, y, poly) => pointInPoly({x, y}, poly);
+  const axisOf = w => Math.abs(w.x1 - w.x2) < .5 && Math.abs(w.y1 - w.y2) > .5 ? 'x' : Math.abs(w.y1 - w.y2) < .5 && Math.abs(w.x1 - w.x2) > .5 ? 'y' : null;   // the way the wall can move
+  const other = a => a === 'x' ? 'y' : 'x';
+  const pos = (w, a) => (w[a + 1] + w[a + 2]) / 2;
+  const span = (w, a) => { const b = other(a); return [Math.min(w[b + 1], w[b + 2]), Math.max(w[b + 1], w[b + 2])]; };
+  const half = it => { const f = FOOT[it.type], w = it.w || f[0], d = it.d || f[1], r = (+it.rot || 0) * Math.PI / 180, c = Math.abs(Math.cos(r)), s = Math.abs(Math.sin(r)); return {x:(w * c + d * s) / 2, y:(w * s + d * c) / 2}; };
+
+  /* closed spaces: join walls where they meet, then walk around each space */
+  function faces(f){
+    const W = f.walls.filter(w => wallLen(w) > 1).map(w => ({w, t:w.t || 4.5, p:[[w.x1, w.y1], [w.x2, w.y2]]}));
+    for(const a of W) for(const e of [0, 1]){   // close small gaps, such as a wall that stops at another wall's face
+      let best = null;
+      for(const b of W){ if(b === a) continue; const q = distSeg(a.p[e][0], a.p[e][1], ...b.p[0], ...b.p[1]); if(q.d <= b.t / 2 + 1.5 && (!best || q.d < best.d)) best = {...q, b}; }
+      if(!best) continue;
+      const end = best.b.p.find(p => Math.hypot(p[0] - best.x, p[1] - best.y) < best.b.t / 2 + 1.5);
+      a.p[e] = end ? [...end] : [best.x, best.y];
+    }
+    const nodes = [], node = (x, y) => { let i = nodes.findIndex(n => Math.hypot(n.x - x, n.y - y) < 1.5); if(i < 0) i = nodes.push({x, y, to:new Set()}) - 1; return i; };
+    const edges = new Map();
+    for(const a of W){
+      const [p, q] = a.p, dx = q[0] - p[0], dy = q[1] - p[1], L = Math.hypot(dx, dy); if(L < 1) continue;
+      const cuts = [0, 1];
+      for(const b of W){ if(b === a) continue;
+        for(const r of b.p){ const s = distSeg(r[0], r[1], ...p, ...q); if(s.d < 1) cuts.push(s.t); }
+        const [r, s] = b.p, ex = s[0] - r[0], ey = s[1] - r[1], den = dx * ey - dy * ex; if(Math.abs(den) < 1e-6) continue;
+        const t = ((r[0] - p[0]) * ey - (r[1] - p[1]) * ex) / den, u = ((r[0] - p[0]) * dy - (r[1] - p[1]) * dx) / den;
+        if(t > 0 && t < 1 && u > 0 && u < 1) cuts.push(t); }
+      const ids = cuts.sort((m, n) => m - n).map(t => node(p[0] + dx * t, p[1] + dy * t)).filter((n, i, l) => !i || n !== l[i - 1]);
+      for(let i = 1; i < ids.length; i++){ const [m, n] = [ids[i - 1], ids[i]], k = Math.min(m, n) + '-' + Math.max(m, n); nodes[m].to.add(n); nodes[n].to.add(m); if(!edges.has(k)) edges.set(k, []); edges.get(k).push(a.w.id); }
+    }
+    for(let again = true; again;){ again = false; nodes.forEach((n, i) => { if(n.to.size === 1){ const [m] = n.to; n.to.clear(); nodes[m].to.delete(i); again = true; } }); }   // loose ends don't enclose anything
+    const order = nodes.map(n => [...n.to].sort((a, b) => Math.atan2(nodes[a].y - n.y, nodes[a].x - n.x) - Math.atan2(nodes[b].y - n.y, nodes[b].x - n.x)));
+    const seen = new Set(), out = [];
+    nodes.forEach((n, i) => n.to.forEach(j => {
+      if(seen.has(i + '>' + j)) return;
+      const ring = []; let u = i, v = j;
+      while(!seen.has(u + '>' + v)){ seen.add(u + '>' + v); ring.push(u); const o = order[v], k = o.indexOf(u); [u, v] = [v, o[(k - 1 + o.length) % o.length]]; }
+      const poly = ring.map(k => [nodes[k].x, nodes[k].y]); let A = 0;
+      poly.forEach((p, k) => { const q = poly[(k + 1) % poly.length]; A += p[0] * q[1] - q[0] * p[1]; });
+      if(A / 2 < 400) return;   // the outside, or a sliver
+      out.push({poly, area:A / 2, edges:ring.map((a, k) => { const b = ring[(k + 1) % ring.length]; return {a:poly[k], b:poly[(k + 1) % poly.length], walls:edges.get(Math.min(a, b) + '-' + Math.max(a, b))}; })});
+    }));
+    return out;
+  }
+  function centre(poly){
+    const xs = poly.map(p => p[0]), ys = poly.map(p => p[1]), x0 = Math.min(...xs), x1 = Math.max(...xs), y0 = Math.min(...ys), y1 = Math.max(...ys);
+    let best = [(x0 + x1) / 2, (y0 + y1) / 2], bd = -1;
+    for(let i = 1; i < 12; i++) for(let j = 1; j < 12; j++){ const x = x0 + (x1 - x0) * i / 12, y = y0 + (y1 - y0) * j / 12; if(!inside(x, y, poly)) continue;
+      let d = Infinity; poly.forEach((p, k) => { d = Math.min(d, distSeg(x, y, ...p, ...poly[(k + 1) % poly.length]).d); }); if(d > bd + .5){ bd = d; best = [x, y]; } }
+    return best;
+  }
+  const smallest = (list, x, y) => list.filter(r => inside(x, y, r.poly)).sort((a, b) => a.area - b.area)[0] || null;
+  /* rooms of a floor: {id, name, labels, poly, box, in (box inside the walls), w, d, edges} */
+  function list(f){
+    const wall = Object.fromEntries(f.walls.map(w => [w.id, w])), rs = faces(f), used = {};
+    rs.sort((a, b) => a.poly[0][1] - b.poly[0][1] || a.poly[0][0] - b.poly[0][0]);
+    for(const r of rs){ r.labels = []; const k = [...new Set(r.edges.flatMap(e => e.walls))].sort().join('.'); used[k] = (used[k] || 0) + 1; r.id = k + '#' + used[k];
+      const xs = r.poly.map(p => p[0]), ys = r.poly.map(p => p[1]); r.box = {x0:Math.min(...xs), x1:Math.max(...xs), y0:Math.min(...ys), y1:Math.max(...ys)};
+      const th = (a, v) => { let t = 0; for(const e of r.edges) if(Math.abs(e.a[a] - v) < 1.5 && Math.abs(e.b[a] - v) < 1.5) for(const id of e.walls) t = Math.max(t, wall[id].t || 4.5); return t / 2; };
+      r.in = {x0:r.box.x0 + th(0, r.box.x0), x1:r.box.x1 - th(0, r.box.x1), y0:r.box.y0 + th(1, r.box.y0), y1:r.box.y1 - th(1, r.box.y1)};
+      r.w = r2(r.in.x1 - r.in.x0); r.d = r2(r.in.y1 - r.in.y0); }
+    for(const l of f.labels){ const r = smallest(rs, l.x, l.y); if(r) r.labels.push(l); }
+    let n = 0; const names = {};
+    for(const r of rs){ let s = r.labels.map(l => l.text.trim()).filter(Boolean).join(' + ') || 'Unnamed room ' + (++n); const k = s.toLowerCase(); names[k] = (names[k] || 0) + 1; if(names[k] > 1) s += ' (' + names[k] + ')'; r.name = s; r.locked = r.labels.some(l => l.locked); r.at = r.labels.length === 1 ? [r.labels[0].x, r.labels[0].y] : centre(r.poly); }
+    return rs;
+  }
+  function find(rs, k){ const s = String(k ?? '').trim().toLowerCase().replace(/^(the|my) /, '');
+    return rs.find(r => r.id === k) || rs.find(r => r.name.toLowerCase() === s) || rs.find(r => r.labels.some(l => l.text.trim().toLowerCase() === s)) || fail('There is no room called “' + String(k ?? '').slice(0, 40) + '” on this floor.'); }
+
+  /* the straight line of walls that has to move together, and the wall ends that rest on it */
+  function line(f, wid){
+    const w0 = f.walls.find(w => w.id === wid) || fail('That wall is gone.'), a = axisOf(w0); if(!a) fail('Angled walls can’t be moved this way. Use the Select tool.');
+    const set = new Set([w0]);
+    for(let grew = true; grew;){ grew = false; for(const w of f.walls) if(!set.has(w) && axisOf(w) === a) for(const m of set){ const [p, q] = span(w, a), [r, s] = span(m, a); if(Math.abs(pos(w, a) - pos(m, a)) < 1 && p <= s + 3 && r <= q + 3){ set.add(w); grew = true; break; } } }
+    const walls = [...set], at = pos(w0, a), sp = walls.map(w => span(w, a)), lo = Math.min(...sp.map(s => s[0])), hi = Math.max(...sp.map(s => s[1])), t = Math.max(...walls.map(w => w.t || 4.5));
+    const rs = faces(f), out = w => { const b = other(a), [p, q] = span(w, a); for(let k = 1; k < 8; k++) for(const s of [-2, 2]){ const pt = {[a]:at + s, [b]:p + (q - p) * k / 8}; if(!smallest(rs, pt.x, pt.y)) return true; } return false; };
+    if(walls.some(w => w.ext)) fail('That is an outside wall, so it stays put.');
+    if(rs.length && walls.some(out)) fail('That wall is on the outside of the house, so it stays put.');
+    const ends = [];
+    for(const o of f.walls){ if(set.has(o)) continue; for(const e of [1, 2]){ const along = o[other(a) + e]; if(Math.abs(o[a + e] - at) > t / 2 + 1.5 || along < lo - (o.t || 4.5) / 2 - 1.5 || along > hi + (o.t || 4.5) / 2 + 1.5) continue;
+      const ao = axisOf(o); if(!ao) fail('An angled wall joins that wall, so move it with the Select tool.'); if(ao === a) continue;
+      if(o.ext && !f.walls.some(x => x !== o && x.ext && axisOf(x) === ao && [1, 2].some(k => Math.hypot(x['x' + k] - o['x' + e], x['y' + k] - o['y' + e]) < 1.5))) fail('That wall ends at an outside corner, so it stays put.');
+      ends.push({o, e}); } }
+    return {a, walls, at, lo, hi, t, ends};
+  }
+  /* move run points without breaking a drop or riser: points stacked at the same spot move together */
+  function shiftPts(r, idx, dx, dy, done){ const {x, y} = r.pts[idx], go = i => { if(done.has(i)) return; done.add(i); r.pts[i].x = r2(x + dx); r.pts[i].y = r2(y + dy); };
+    const same = i => r.pts[i] && !done.has(i) && r.pts[i].x === x && r.pts[i].y === y; let i = idx - 1, j = idx + 1; const l = [idx]; while(same(i)) l.push(i--); while(same(j)) l.push(j++); l.forEach(go); }
+  function hitsWall(f, it){ const h = half(it); return f.walls.some(w => { const a = axisOf(w); if(!a) return false; const b = other(a), [p, q] = span(w, a); return Math.abs(pos(w, a) - it[a]) < h[a] - 2 && p < it[b] + h[b] - 2 && q > it[b] - h[b] + 2; }); }
+
+  function moveWall(h0, fid, wid, d){
+    const h = copy(h0), f = flr(h, fid), L = line(f, wid), {a, at, lo, hi, t} = L, b = other(a), now = at + d, before = list(f);
+    if(!Number.isFinite(d)) fail('Enter a length like 12\' 6".'); if(Math.abs(d) < .01) return {house:h, warn:[]};
+    for(const w of f.walls){ if(L.walls.includes(w)) continue; const aw = axisOf(w);
+      if(aw === a){ const [p, q] = span(w, a), g = pos(w, a) - at; if(p < hi - 1 && q > lo + 1 && Math.abs(g) > 1 && Math.sign(g) === Math.sign(d) && Math.abs(g) - Math.abs(d) < GAP) fail('That would leave less than 2 ft next to another wall.'); }
+      else if(aw){ if(L.ends.some(x => x.o === w)) continue; const wy = pos(w, aw); if(wy < lo - 3 || wy > hi + 3) continue;   // this wall slides along or crosses it: keep clear of doors and windows
+        for(const o of w.openings || []){ const F = wallFrame(w), c = a === 'x' ? F.at(o.u)[0] : F.at(o.u)[1], r = o.w / 2 + t / 2; if(Math.abs(c - now) < r && Math.abs(c - at) >= r) fail('A ' + (OTYPE[o.type] || OTYPE.door).label.toLowerCase() + ' is in the way.'); } } }
+    const clash = new Set(h.items.filter(i => i.f === fid && FOOT[i.type] && hitsWall(f, i)).map(i => i.id));
+    // things in or against the wall go with it
+    const moved = [];
+    for(const it of h.items){ if(it.f !== fid) continue; const off = Math.abs(it[a] - at);
+      if(FOOT[it.type]){ const k = half(it), g = off - k[a] - t / 2; if(!FIXED.includes(it.type) && g > -t && g <= 3 && it[b] + k[b] > lo && it[b] - k[b] < hi) moved.push(it); }
+      else if(off <= t / 2 + 3 && it[b] >= lo - 3 && it[b] <= hi + 3) moved.push(it); }
+    const ids = new Set(moved.map(i => i.id)), D = a === 'x' ? [d, 0] : [0, d];
+    for(const r of h.runs){ const done = new Set(), n = r.pts.length;
+      if(ids.has(r.from) && n && r.pts[0].f === fid) shiftPts(r, 0, ...D, done);
+      if(ids.has(r.to) && n && r.pts[n - 1].f === fid && !done.has(n - 1)) shiftPts(r, n - 1, ...D, done);
+      for(let i = 0; i < n; i++){ const p = r.pts[i]; if(!done.has(i) && p.f === fid && Math.abs(p[a] - at) <= t / 2 + 3 && p[b] >= lo - 3 && p[b] <= hi + 3) shiftPts(r, i, ...D, done); } }
+    for(const it of moved) it[a] = r2(it[a] + d);
+    // names stay in their rooms
+    const key = a === 'x' ? ['x0', 'x1'] : ['y0', 'y1'];
+    for(const r of before) for(const l of r.labels){ const [p, q] = key.map(k => r.box[k]);
+      if(Math.abs(q - at) < 1.5) l[a] = r2(p + (l[a] - p) * (now - p) / (q - p)); else if(Math.abs(p - at) < 1.5) l[a] = r2(q - (q - l[a]) * (q - now) / (q - p));
+      else if((l[a] - at) * (l[a] - now) <= 0 && l[b] > lo && l[b] < hi) l[a] = r2(now + Math.sign(d) * 12); }
+    for(const w of L.walls){ w[a + 1] = r2(w[a + 1] + d); w[a + 2] = r2(w[a + 2] + d); }
+    for(const {o, e} of L.ends){ const dir = Math.sign(o[a + 2] - o[a + 1]); o[a + e] = r2(o[a + e] + d); const len = wallLen(o);
+      if(Math.sign(o[a + 2] - o[a + 1]) !== dir || len < 6) fail('That would squeeze out another wall.');
+      for(const p of o.openings || []){ if(e === 1) p.u = r2(p.u - d * dir); if(p.u - p.w / 2 < 1 || p.u + p.w / 2 > len - 1) fail('A ' + (OTYPE[p.type] || OTYPE.door).label.toLowerCase() + ' is in the way.'); } }
+    // the same rooms have to be there afterwards
+    const after = list(f), sig = rs => rs.map(r => r.labels.map(l => l.id).sort().join()).sort().join('|'), sum = rs => rs.reduce((s, r) => s + r.area, 0);
+    if(after.length !== before.length || sig(after) !== sig(before) || Math.abs(sum(after) - sum(before)) > 40) fail('That would open up or merge rooms.');
+    const bad = h.items.filter(i => i.f === fid && FOOT[i.type] && !clash.has(i.id) && hitsWall(f, i));
+    if(bad.some(i => i.type === 'stairs')) fail('The stairs are in the way.');
+    return {house:h, warn:bad.map(i => i.name)};
+  }
+  function free(r){ if(r.locked) fail(r.name + ' is locked.'); return r; }
+  function guard(h, fid, wid){ const f = flr(h, fid), L = line(f, wid), ids = new Set(L.walls.map(w => w.id)); for(const r of list(f)) if(r.edges.some(e => e.walls.some(w => ids.has(w)))) free(r); return L; }
+  function slide(h, fid, wid, d){ guard(h, fid, wid); return moveWall(h, fid, wid, d); }
+
+  /* w and d are the clear size between the walls. Tries the right or lower wall first, then the opposite one. */
+  function resize(h, fid, k, w, d){
+    let warn = []; const name = find(list(flr(h, fid)), k).name;
+    for(const [i, a, want] of [[0, 'x', w], [1, 'y', d]]){
+      if(want == null) continue; if(!Number.isFinite(want) || want <= 0) fail('Enter a size like 12\' 6".');
+      const r = find(list(flr(h, fid)), name), have = i ? r.d : r.w, by = want - have; if(Math.abs(by) < .25) continue; free(r);
+      let err = null, res = null;
+      for(const s of [1, 0]){ const v = r.box[a + s], e = r.edges.filter(x => Math.abs(x.a[i] - v) < 1.5 && Math.abs(x.b[i] - v) < 1.5).sort((m, n) => Math.hypot(n.a[0] - n.b[0], n.a[1] - n.b[1]) - Math.hypot(m.a[0] - m.b[0], m.a[1] - m.b[1]))[0];
+        try{ if(!e) fail('That side isn’t a straight wall. Use the Select tool.'); const t = slide(h, fid, e.walls[0], s ? by : -by), n = find(list(flr(t.house, fid)), name); if(Math.abs((i ? n.d : n.w) - want) > .5) fail(name + ' isn’t a simple shape. Drag one of its walls instead.'); res = t; break; }
+        catch(x){ if(!err || /stays put/.test(err.message)) err = x; } }
+      if(!res) throw err; h = res.house; warn = warn.concat(res.warn);
+    }
+    return {house:h, warn:[...new Set(warn)]};
+  }
+  /* trade places: names, furniture, appliances and cabinets move. Walls, doors, windows and in-wall devices don't. */
+  function swap(h0, fid, ka, kb){
+    const h = copy(h0), f = flr(h, fid), rs = list(f), A = find(rs, ka), B = find(rs, kb); if(A === B) fail('Pick two different rooms.');
+    const own = r => h.items.filter(i => i.f === fid && FOOT[i.type] && smallest(rs, i.x, i.y) === r);
+    for(const r of [A, B]){ free(r); if(r.labels.length > 1) fail(r.name + ' share one open space, so they can’t be swapped. Add a wall between them first, or drag their labels with the Select tool.'); if(own(r).some(i => i.type === 'stairs')) fail(r.name + ' has stairs, which have to line up with the other floor.'); }
+    const jobs = [[A, B, own(A)], [B, A, own(B)]], warn = [], la = A.labels[0], lb = B.labels[0], pa = [...A.at], pb = [...B.at];
+    for(const [from, to, its] of jobs) for(const it of its){ if(FIXED.includes(it.type)) continue;
+      const k = half(it), o = {x:it.x, y:it.y}, want = {};
+      for(const a of ['x', 'y']){ const lo = it[a] - k[a] - from.in[a + 0], hi = from.in[a + 1] - it[a] - k[a]; want[a] = lo <= hi ? to.in[a + 0] + lo + k[a] : to.in[a + 1] - hi - k[a]; want[a] = clamp(want[a], Math.min(to.in[a + 0] + k[a], to.in[a + 1] - k[a]), Math.max(to.in[a + 0] + k[a], to.in[a + 1] - k[a])); }
+      const ok = (x, y) => x - k.x >= to.in.x0 - 1 && x + k.x <= to.in.x1 + 1 && y - k.y >= to.in.y0 - 1 && y + k.y <= to.in.y1 + 1 && [[-1, -1], [1, -1], [1, 1], [-1, 1], [0, 0]].every(([m, n]) => inside(x + m * (k.x - 1), y + n * (k.y - 1), to.poly));
+      if(!ok(want.x, want.y)){ let best = null, bd = Infinity; for(let x = to.in.x0 + k.x; x <= to.in.x1 - k.x; x += 6) for(let y = to.in.y0 + k.y; y <= to.in.y1 - k.y; y += 6){ const q = Math.hypot(x - want.x, y - want.y); if(q < bd && ok(x, y)){ bd = q; best = {x, y}; } }
+        if(best) Object.assign(want, best); else { [want.x, want.y] = centre(to.poly); warn.push(it.name); } }
+      it.x = r2(want.x); it.y = r2(want.y);
+      for(const r of h.runs){ const done = new Set(), n = r.pts.length; for(const [id, i] of [[r.from, 0], [r.to, n - 1]]) if(id === it.id && r.pts[i] && r.pts[i].f === fid && !done.has(i)) shiftPts(r, i, it.x - o.x, it.y - o.y, done); } }
+    if(la) [la.x, la.y] = pb.map(r2); if(lb) [lb.x, lb.y] = pa.map(r2);
+    return {house:h, warn};
+  }
+  function rename(h0, fid, k, name){
+    const h = copy(h0), f = flr(h, fid), rs = list(f), r = find(rs, k), s = String(name ?? '').trim().slice(0, 40); if(!s) fail('Enter a room name.');
+    if(r.labels.length > 1) fail(r.name + ' has more than one name. Change them with the Select tool.'); if(rs.some(x => x !== r && x.name.toLowerCase() === s.toLowerCase())) fail('Another room on this floor is already called ' + s + '.');
+    if(r.labels[0]) r.labels[0].text = s; else f.labels.push({id:uid(), x:r2(r.at[0]), y:r2(r.at[1]), text:s, size:1});
+    return {house:h, warn:[]};
+  }
+  /* one request, all or nothing */
+  function run(h, fid, ops){
+    if(!Array.isArray(ops) || !ops.length) fail('No possible change was suggested. Try asking another way.'); if(ops.length > 20) fail('That is too many changes at once.');
+    const said = [], warn = [], nm = k => find(list(flr(h, fid)), k).name, num = v => v == null ? null : typeof v === 'number' && Number.isFinite(v) ? v * 12 : fail('A size in the reply isn’t a number.');
+    for(const o of ops){ let r; if(!o || typeof o !== 'object') fail('Part of the reply can’t be read.');
+      if(o.op === 'swap'){ const a = nm(o.a), b = nm(o.b); r = swap(h, fid, a, b); said.push('Swap ' + a + ' and ' + b); }
+      else if(o.op === 'resize'){ const n = nm(o.room); r = resize(h, fid, n, num(o.w), num(o.d)); const z = find(list(flr(r.house, fid)), n); said.push('Make ' + n + ' ' + fmtLen(z.w) + ' × ' + fmtLen(z.d)); }
+      else if(o.op === 'rename'){ const n = nm(o.room); r = rename(h, fid, n, o.name); said.push('Rename ' + n + ' to ' + String(o.name).trim().slice(0, 40)); }
+      else fail('The reply has a change this plan doesn’t support.');
+      h = r.house; warn.push(...r.warn); }
+    return {house:h, said, warn:[...new Set(warn)]};
+  }
+  /* everyday phrases that need no AI; null when unsure */
+  function parse(f, text){
+    const s = text.trim().replace(/[.!]+$/, '').replace(/^(please|can you|could you) /i, ''), N = '(\\d+(?:\\.\\d+)?)', U = '\\s*(?:ft|feet|foot|\')?'; let m;
+    if((m = s.match(/^(?:swap|switch|trade) (.+?) (?:and|with) (.+)$/i))) return [{op:'swap', a:m[1], b:m[2]}];
+    if((m = s.match(/^(?:rename|call) (.+?) to (.+)$/i))) return [{op:'rename', room:m[1], name:m[2]}];
+    if((m = s.match(new RegExp('^(?:make|resize) (.+?) (?:to )?' + N + U + '\\s*(?:x|×|by)\\s*' + N + U + '$', 'i')))) return [{op:'resize', room:m[1], w:+m[2], d:+m[3]}];
+    if((m = s.match(new RegExp('^make (.+?) ' + N + U + ' (wider|narrower|deeper|longer|shallower|shorter)$', 'i')))){
+      const r = find(list(f), m[1]), k = m[3].toLowerCase(), by = +m[2] * (/narrow|shall|short/.test(k) ? -1 : 1); return [/wider|narrower/.test(k) ? {op:'resize', room:m[1], w:r.w / 12 + by} : {op:'resize', room:m[1], d:r.d / 12 + by}]; }
+    return null;
+  }
+  function prompt(f, ask){
+    const ft = n => Math.round(n / 12 * 100) / 100;
+    return 'You suggest changes to one floor of a house plan. Reply with JSON only: {"changes":[...]}\nAllowed changes:\n' +
+      '{"op":"swap","a":"Room","b":"Room"} (names and furniture trade places; walls stay)\n{"op":"resize","room":"Room","w":12,"d":10} (clear size; leave out w or d to keep it)\n{"op":"rename","room":"Room","name":"New name"}\n' +
+      'Units are feet. x goes left to right and y goes top to bottom on the plan. w is measured along x, d along y. Resizing slides a shared inside wall, so the rooms on the other side change too. Outside walls never move. Rooms can’t be added or removed. Locked rooms can’t change, and rooms in one open space (joined with +) can’t be swapped. If nothing fits the request, reply {"changes":[]}.\n' +
+      'Rooms: ' + JSON.stringify(list(f).map(r => ({name:r.name, x:ft(r.in.x0), y:ft(r.in.y0), w:ft(r.w), d:ft(r.d), ...(r.locked ? {locked:true} : {})}))) + '\nRequest: ' + ask;
+  }
+  function reply(t){ t = String(t); let o; try{ o = JSON.parse(t.slice(t.indexOf('{'), t.lastIndexOf('}') + 1)); }catch(e){ fail('That reply isn’t in the expected format. Ask the AI to reply with JSON only.'); } if(!o || !Array.isArray(o.changes)) fail('That reply has no list of changes.'); return o.changes; }
+  /* walls of a room that can slide, with a spot for a handle */
+  function handles(h, fid, r){ const out = [], done = new Set();
+    for(const e of [...r.edges].sort((m, n) => Math.hypot(n.a[0] - n.b[0], n.a[1] - n.b[1]) - Math.hypot(m.a[0] - m.b[0], m.a[1] - m.b[1]))){ if(done.has(e.walls[0])) continue; try{ const L = guard(h, fid, e.walls[0]); L.walls.forEach(w => done.add(w.id)); out.push({wall:e.walls[0], a:L.a, x:(e.a[0] + e.b[0]) / 2, y:(e.a[1] + e.b[1]) / 2}); }catch(x){} }
+    return out; }
+  return {list, find, slide, resize, swap, rename, run, parse, prompt, reply, handles, at:(rs, p) => smallest(rs, p.x, p.y)};
+})();
+
+/* ---------- rooms: the tool on the Plan tab ---------- */
+const RM = {ask:'', reply:'', prop:null, drag:null, msg:'', bad:false, busy:false, open:'', key:'', rooms:[]};
+const isPhone = () => matchMedia('(max-width:700px)').matches;
+function planRooms(f){ const k = f.id + JSON.stringify([f.walls, f.labels]); if(RM.key !== k){ RM.key = k; RM.rooms = ROOMS.list(f); } return RM.rooms; }
+/* the house to draw: a drag or a suggestion shows before it's saved */
+function shownHouse(){ const h = H(), p = RM.drag && RM.drag.house ? RM.drag : RM.prop; return TOOL === 'rooms' && h && p && p.hid === h.id && p.fid === FLOOR(h).id ? p.house : h; }
+const pending = () => shownHouse() !== H();
+const selRoom = () => SEL && SEL.t === 'room' ? planRooms(FLOOR()).find(r => r.id === SEL.id) || null : null;
+function roomSay(t, bad){ RM.msg = t; RM.bad = !!bad; const e = $('#rmMsg'); if(e){ e.textContent = t; e.classList.toggle('badtxt', !!bad); } else if(t) toast(t, 4000); }
+function roomApply(res, text, pt){
+  snap(); const i = S.houses.findIndex(h => h.id === res.house.id); S.houses[i] = res.house; RM.prop = null; RM.drag = null; V3.dirty = true;
+  if(pt){ const r = ROOMS.at(planRooms(FLOOR()), pt); SEL = r ? {t:'room', id:r.id} : null; }
+  RM.msg = text + (res.warn.length ? ' Check these, they may not fit: ' + res.warn.join(', ') + '.' : ''); RM.bad = false; save(); renderAll(); toast(RM.msg, res.warn.length ? 6000 : 3000);
+}
+function roomTry(fn, text, pt){ try{ roomApply(fn(), text, pt); return true; }catch(e){ RM.drag = null; roomSay(e.message, true); toast(e.message, 4000); drawPlan(); return false; } }
+function roomSuggest(ops){ const h = H(), fid = FLOOR(h).id, r = ROOMS.run(h, fid, ops); RM.prop = {...r, hid:h.id, fid, was:JSON.stringify(h)}; RM.msg = ''; SEL = null; renderInspector(); drawPlan(); if(isPhone()) $('#cbox').scrollIntoView({block:'start'}); }
+const SWAPPED = 'Rooms swapped. Walls, doors, outlets and pipes stayed where they are.';
+function drawRooms(f, s, turn){
+  const px = n => n / s, prop = pending() && !(RM.drag && RM.drag.house), rs = pending() ? ROOMS.list(f) : planRooms(f), d = RM.drag, o = [], sel = selRoom(), up = turn ? ' rotate(-90)' : '';
+  const was = prop ? ROOMS.list(FLOOR()) : [], same = r => was.some(q => q.name === r.name && ['x0', 'x1', 'y0', 'y1'].every(k => Math.abs(q.box[k] - r.box[k]) < .5));
+  const text = (x, y, dy, size, t, css) => `<g transform="translate(${x} ${y}) scale(${1 / s})${up}"><text y="${dy}" text-anchor="middle" font-size="${size}" font-weight="700" fill="var(--ink)" stroke="var(--plan)" stroke-width="4" stroke-linejoin="round" paint-order="stroke" ${css || 'font-family="system-ui,sans-serif"'}>${esc(t)}</text></g>`;
+  const big = 'font-family="Barlow Condensed,Arial Narrow,sans-serif" letter-spacing=".04em" style="text-transform:uppercase"';
+  for(const r of rs){ const on = !pending() && sel && sel.id === r.id || prop && !same(r), over = d && d.over === r.id;
+    o.push(`<polygon points="${r.poly.map(p => p.join(',')).join(' ')}" fill="var(--accent)" fill-opacity="${over ? .4 : on ? .24 : .07}" stroke="var(--accent)" stroke-width="${on || over ? 3 : 1}" vector-effect="non-scaling-stroke"/>`); }
+  for(const l of f.labels) o.push(text(l.x, l.y, 0, 13 * (l.size || 1), l.text, big));
+  for(const r of rs){ const t = fmtLen(r.w) + ' × ' + fmtLen(r.d) + (r.locked ? ' · locked' : ''), room = (turn ? r.d : r.w) * s;
+    if(!r.labels.length && room > r.name.length * 6) o.push(text(...r.at, 0, 11, r.name));
+    if(room > t.length * 5.6) o.push(text(...r.at, 14, 11, (r.labels.length > 1 ? 'Open space ' : '') + t)); }
+  if(d && d.ghost) o.push(`<polygon points="${d.room.poly.map(p => (p[0] + d.ghost.x) + ',' + (p[1] + d.ghost.y)).join(' ')}" fill="var(--accent)" fill-opacity=".2" stroke="var(--accent)" stroke-width="2" stroke-dasharray="7 5" vector-effect="non-scaling-stroke"/>`);
+  if(sel && !pending() && !d && !isPhone()) for(const k of ROOMS.handles(H(), f.id, sel)) o.push(`<circle cx="${k.x}" cy="${k.y}" r="${px(8)}" fill="var(--accent)" stroke="var(--card)" stroke-width="2.5" vector-effect="non-scaling-stroke" data-rh="${k.wall}" data-ax="${k.a}" style="cursor:${k.a === 'x' ? 'ew' : 'ns'}-resize"/>`);
+  return o.join('');
+}
+function roomsDown(e, p){
+  const f = FLOOR(), s = view().s, d = {type:'rooms', kind:'pan', sx:e.clientX, sy:e.clientY, v:{...view()}, p, moved:false}; if(pending()) return d;
+  d.room = ROOMS.at(planRooms(f), p); if(isPhone()) return d;   // small screens: tap and pan only, so nothing moves by accident
+  const sel = selRoom(), k = sel && ROOMS.handles(H(), f.id, sel).find(x => Math.hypot(x.x - p.x, x.y - p.y) < (e.pointerType === 'touch' ? 20 : 12) / s);
+  if(k) Object.assign(d, {kind:'wall', h:k, last:0}); else if(d.room) d.kind = 'room';
+  return d;
+}
+function roomsMove(d, p, e){
+  if(!d.go && Math.hypot(e.clientX - d.sx, e.clientY - d.sy) < 8) return; d.go = true; const h = H(), f = FLOOR(h), v = view();
+  if(d.kind === 'pan'){ v.x = d.v.x - (e.clientX - d.sx) / v.s; v.y = d.v.y - (e.clientY - d.sy) / v.s; }
+  else if(d.kind === 'room'){ const o = ROOMS.at(planRooms(f), p); RM.drag = {room:d.room, ghost:{x:p.x - d.p.x, y:p.y - d.p.y}, over:o && o.id !== d.room.id ? o.id : null}; }
+  else { const g = Math.max(1, S.ui.snap || 1), want = Math.round((p[d.h.a] - d.p[d.h.a]) / g) * g; if(want === d.want) return; d.want = want; d.err = '';
+    if(want === 0){ d.last = 0; RM.drag = null; }
+    else { const start = Math.sign(want) === Math.sign(d.last) && Math.abs(want) >= Math.abs(d.last) ? d.last : 0, step = Math.sign(want) * g; let good = start ? RM.drag : null, at = start;
+      for(let n = start + step; Math.abs(n) <= Math.abs(want); n += step) try{ const r = ROOMS.slide(h, f.id, d.h.wall, n); good = {...r, hid:h.id, fid:f.id}; at = n; }catch(x){ d.err = x.message; break; }
+      d.last = at; RM.drag = good; } }
+  drawPlan();
+}
+function roomsUp(d, e){
+  const g = RM.drag; RM.drag = null; if(e.type === 'pointercancel'){ drawPlan(); return; }
+  if(!d.go){ if(!pending()){ SEL = d.room ? {t:'room', id:d.room.id} : null; RM.msg = ''; } renderInspector(); drawPlan(); return; }
+  const h = H(), fid = FLOOR(h).id;
+  if(d.kind === 'wall'){ if(g){ const r = selRoom(), name = r.name; roomApply(g, d.err ? 'Moved as far as it can go. ' + d.err : 'Size changed.'); const n = planRooms(FLOOR()).find(x => x.name === name); if(n){ SEL = {t:'room', id:n.id}; renderInspector(); drawPlan(); } } else { if(d.err){ roomSay(d.err, true); toast(d.err, 4000); } drawPlan(); } return; }
+  if(d.kind === 'room'){ if(g && g.over){ const to = planRooms(FLOOR()).find(r => r.id === g.over); roomTry(() => ROOMS.swap(h, fid, d.room.id, g.over), SWAPPED, {x:to.at[0], y:to.at[1]}); } else { toast('Drop it on another room to swap them'); drawPlan(); } }
+}
+function roomsPanelHTML(f){
+  const rs = planRooms(f), r = selRoom(), p = pending() && RM.prop, ai = S.ui.ai || {};
+  const msg = `<p id="rmMsg" class="rmmsg${RM.bad ? ' badtxt' : ''}" role="status">${esc(RM.msg)}</p>`;
+  if(p) return `<h2>Suggested changes</h2><div class="stack" style="margin-top:10px"><ul class="tips">${p.said.map(t => `<li>${esc(t)}</li>`).join('')}</ul>${p.warn.length ? `<p class="verdict warn">May not fit: ${esc(p.warn.join(', '))}</p>` : ''}<p class="hint">The plan shows how it would look. Nothing is saved yet.</p><div class="row"><button class="btn pri" data-rm="accept">Apply changes</button><button class="btn" data-rm="discard">Discard</button></div>${msg}</div>`;
+  const top = r ? `<h2>${esc(r.name)}</h2><div class="stack" style="margin-top:10px">
+      ${r.labels.length > 1 ? '<p class="hint">These names share one open space. Add a wall between them to swap or rename them here.</p>' : fld('Name', `<input id="rmName" maxlength="40" value="${esc(r.labels[0] ? r.labels[0].text : '')}" placeholder="${esc(r.name)}">`)}
+      <div class="fr">${fld('Width', `<input id="rmW" value="${esc(fmtLen(r.w))}">`)}${fld('Depth', `<input id="rmD" value="${esc(fmtLen(r.d))}">`)}</div>
+      <div class="row"><button class="btn sm pri" data-rm="size">Update size</button>${r.labels.length ? `<button class="btn sm" data-rm="lock">${r.locked ? 'Unlock room' : 'Lock room'}</button>` : ''}</div>
+      <p class="hint">Wall to wall. A shared wall slides, so the room next to it changes too. Outside walls stay put.</p>
+      ${rs.length > 1 && r.labels.length < 2 ? fld('Swap with', `<select id="rmSwap">${rs.filter(x => x !== r && x.labels.length < 2).map(x => `<option value="${esc(x.id)}">${esc(x.name)}</option>`).join('')}</select>`) + '<div class="row"><button class="btn sm" data-rm="swap">Swap rooms</button></div>' : ''}
+      <div class="row"><button class="btn sm ghost" data-rm="back">All rooms</button></div></div>`
+    : `<h2>Rooms</h2>${rs.length ? `<p class="hint">Pick a room here or on the plan.</p><div class="row" style="margin-top:8px">${rs.map(x => `<button class="btn sm" data-room="${esc(x.id)}">${esc(x.name)}</button>`).join('')}</div>` : '<p class="hint">No closed rooms on this floor yet. A room needs walls all the way around. Draw them with the Wall tool, and use a cased opening for a wide doorway.</p>'}`;
+  return top + msg + (rs.length ? `<hr class="rmhr"><h2>Ask for a change</h2><div class="stack" style="margin-top:8px"><div class="f"><textarea id="rmAsk" aria-label="Describe the change" placeholder="Swap the office and bedroom">${esc(RM.ask)}</textarea></div>
+      <div class="row"><button class="btn sm pri" data-rm="ask"${RM.busy ? ' disabled' : ''}>${RM.busy ? 'Waiting for the AI…' : 'Suggest changes'}</button></div>
+      <p class="hint">Swap, resize and rename requests work without AI.</p>
+      <details class="laydet" data-d="copy"${RM.open === 'copy' ? ' open' : ''}><summary>Use any AI by copy and paste</summary><p class="hint" style="margin-top:0">Copies your request with this floor’s room names, sizes and positions. Nothing else is included.</p><div class="row" style="margin:8px 0"><button class="btn sm" data-rm="copy">Copy request</button></div><div class="f"><textarea id="rmReply" aria-label="AI reply" placeholder="Paste the AI’s reply here">${esc(RM.reply)}</textarea></div><div class="row" style="margin-top:8px"><button class="btn sm" data-rm="paste">Check reply</button></div></details>
+      <details class="laydet" data-d="ai"${RM.open === 'ai' ? ' open' : ''}><summary>Connect your own AI server</summary><p class="hint" style="margin:0 0 8px">For Ollama or another server that needs no key. Requests that need AI send this floor’s room names, sizes and positions to this address.</p>${fld('Address', `<input id="rmUrl" type="url" value="${esc(ai.url || '')}" placeholder="http://localhost:11434/v1/chat/completions">`)}${fld('Model', `<input id="rmModel" value="${esc(ai.model || '')}" placeholder="Model name">`)}</details></div>` : '');
+}
+async function roomAsk(){
+  const h = H(), f = FLOOR(h), t = RM.ask.trim(), ai = S.ui.ai || {}; if(!t){ roomSay('Describe the change first.', true); return; }
+  try{
+    const ops = ROOMS.parse(f, t); if(ops){ roomSuggest(ops); return; }
+    if(!ai.url || !ai.model){ RM.open = 'copy'; RM.msg = 'That one needs an AI. Copy it to any AI below, or connect your own.'; RM.bad = true; renderInspector(); return; }
+    if(!/^https?:\/\//i.test(ai.url)) throw new Error('The AI server address has to start with http:// or https://.');
+    RM.busy = true; RM.msg = ''; renderInspector(); const was = JSON.stringify(h), c = new AbortController(), tm = setTimeout(() => c.abort(), 120000); let out;
+    try{ const r = await fetch(ai.url, {method:'POST', signal:c.signal, headers:{'Content-Type':'application/json'}, body:JSON.stringify({model:ai.model, temperature:0, messages:[{role:'user', content:ROOMS.prompt(f, t)}]})}); if(!r.ok) throw 0; out = (await r.json()).choices[0].message.content; }
+    catch(e){ throw new Error('No usable answer from the AI server. Check the address and model, and that the server allows this page.'); }
+    finally{ clearTimeout(tm); RM.busy = false; }
+    if(TOOL !== 'rooms' || S.ui.tab !== 'plan') return;
+    if(H() !== h && JSON.stringify(H()) !== was || FLOOR().id !== f.id || JSON.stringify(H()) !== was) throw new Error('The plan changed while the AI was working. Ask again.');
+    roomSuggest(ROOMS.reply(out));
+  }catch(e){ RM.msg = e.message; RM.bad = true; if(TOOL === 'rooms' && S.ui.tab === 'plan') renderInspector(); }
+}
+function wireRooms(el){
+  el.oninput = e => { if(e.target.id === 'rmAsk') RM.ask = e.target.value; if(e.target.id === 'rmReply') RM.reply = e.target.value; };
+  el.onchange = e => { const t = e.target, r = selRoom();
+    if(t.id === 'rmUrl' || t.id === 'rmModel'){ S.ui.ai = Object.assign({url:'', model:''}, S.ui.ai, {[t.id === 'rmUrl' ? 'url' : 'model']:t.value.trim()}); save(); }
+    if(t.id === 'rmName' && r && t.value.trim() && !(r.labels[0] && r.labels[0].text === t.value.trim())) roomTry(() => ROOMS.rename(H(), FLOOR().id, r.id, t.value), 'Room renamed.'); };
+  el.querySelectorAll('details').forEach(d => d.ontoggle = () => { if(d.open) RM.open = d.dataset.d; else if(RM.open === d.dataset.d) RM.open = ''; });
+  el.onclick = async e => {
+    const b = e.target.closest('[data-rm],[data-room]'); if(!b) return; const h = H(), f = FLOOR(h), r = selRoom(), a = b.dataset.rm;
+    if(b.dataset.room){ SEL = {t:'room', id:b.dataset.room}; RM.msg = ''; renderInspector(); drawPlan(); return; }
+    if(a === 'back'){ SEL = null; RM.msg = ''; renderInspector(); drawPlan(); }
+    if(a === 'size' && r){ const w = parseLen($('#rmW').value, 'ft'), d = parseLen($('#rmD').value, 'ft'); if(isNaN(w) || isNaN(d)){ roomSay('Enter a size like 12\' 6".', true); return; }
+      const nw = $('#rmW').value === fmtLen(r.w) ? null : w, nd = $('#rmD').value === fmtLen(r.d) ? null : d; if(nw == null && nd == null){ roomSay('That is already the size.'); return; }
+      const name = r.name; if(roomTry(() => ROOMS.resize(h, f.id, r.id, nw, nd), 'Size changed.')){ const n = planRooms(FLOOR()).find(x => x.name === name); if(n){ SEL = {t:'room', id:n.id}; renderInspector(); drawPlan(); } } }
+    if(a === 'swap' && r){ const to = planRooms(f).find(x => x.id === $('#rmSwap').value); if(to) roomTry(() => ROOMS.swap(h, f.id, r.id, to.id), SWAPPED, {x:to.at[0], y:to.at[1]}); }
+    if(a === 'lock' && r) change(() => { const on = !r.locked; for(const l of f.labels) if(r.labels.some(x => x.id === l.id)){ if(on) l.locked = true; else delete l.locked; } });
+    if(a === 'ask') roomAsk();
+    if(a === 'discard'){ RM.prop = null; RM.msg = 'Suggestion discarded.'; RM.bad = false; renderInspector(); drawPlan(); }
+    if(a === 'accept' && RM.prop){ const p = RM.prop; if(JSON.stringify(h) !== p.was){ RM.prop = null; RM.msg = 'The plan changed since that suggestion. Ask again.'; RM.bad = true; renderInspector(); drawPlan(); return; } RM.ask = RM.reply = ''; roomApply(p, 'Changes applied.'); }
+    if(a === 'copy'){ const t = RM.ask.trim(); if(!t){ roomSay('Describe the change in the box above first.', true); return; } const q = ROOMS.prompt(f, t);
+      try{ await navigator.clipboard.writeText(q); roomSay('Request copied. Paste it into your AI.'); }catch(x){ RM.reply = q; $('#rmReply').value = q; $('#rmReply').select(); roomSay('Copying is blocked here. The request is in the box below: copy it from there.', true); } }
+    if(a === 'paste') try{ roomSuggest(ROOMS.reply(RM.reply)); }catch(x){ roomSay(x.message, true); }
+  };
+}
+
 /* ================= shell: tabs, header, keys, start-up ================= */
 const TABS = [['plan', 'Plan', '▦'], ['3d', '3D', '◈'], ['wall', 'Wall view', '▥'], ['exterior', 'Outside', '⌂'], ['upkeep', 'Upkeep', '✓'], ['cost', 'Cost', '$'], ['lists', 'Lists', '☰'], ['library', 'Library', '◎']];
 function setTab(t){ if(DRAW) finishDraw(); S.ui.tab = t; save(); renderAll(); window.scrollTo(0, 0); }
@@ -3106,7 +3475,7 @@ function wireShell(){
     if((e.key === 'Delete' || e.key === 'Backspace') && SEL && EDITING()){ e.preventDefault(); inspectorAct('del'); return; }
     const t = TOOLS.find(x => x[2].toLowerCase() === e.key.toLowerCase()); if(t){ setTool(t[0]); }
   });
-  window.addEventListener('resize', () => { if(S.ui.tab === 'plan') drawPlan(); });
+  window.addEventListener('resize', () => { if(S.ui.tab !== 'plan' || !H()) return; const f = FLOOR(), v = VIEWS[f.id]; if(v && !!v.turn !== wantTurn(planBounds(f))) for(const k in VIEWS) delete VIEWS[k]; drawPlan(); });
   if(PV && PV.onchange) try{ PV.onchange(updStoreChip); }catch(e){}
   window.addEventListener('beforeunload', () => save(true));
 }
