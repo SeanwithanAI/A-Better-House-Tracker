@@ -245,7 +245,7 @@ dialog form{display:flex;flex-direction:column;max-height:90vh;margin:0}
 <header class="top">
   <div class="wrap">
     <div class="topbar">
-      <div class="brand"><svg class="logo" viewBox="0 0 40 40" width="38" height="38" aria-hidden="true"><defs><linearGradient id="lg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#22b8d6"/><stop offset="1" stop-color="#0e7490"/></linearGradient></defs><rect width="40" height="40" rx="10" fill="url(#lg)"/><path d="M8 20 20 10l12 10v11a1 1 0 0 1-1 1H9a1 1 0 0 1-1-1z" fill="none" stroke="#fff" stroke-width="2.4" stroke-linejoin="round"/><path d="M14 32V24h4" fill="none" stroke="#fde68a" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/><circle cx="25" cy="24" r="2.6" fill="#fde68a"/><path d="M18 24h4.4" stroke="#fde68a" stroke-width="2.2" stroke-linecap="round"/></svg><div class="bname"><span class="nm">A Better House Tracker</span><small>Floor Plans &amp; In-Wall Map</small><small class="by">by SeanwithanAI</small></div><span class="ver">v<span class="selfVer">2026-12-19</span></span></div>
+      <div class="brand"><svg class="logo" viewBox="0 0 40 40" width="38" height="38" aria-hidden="true"><defs><linearGradient id="lg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#22b8d6"/><stop offset="1" stop-color="#0e7490"/></linearGradient></defs><rect width="40" height="40" rx="10" fill="url(#lg)"/><path d="M8 20 20 10l12 10v11a1 1 0 0 1-1 1H9a1 1 0 0 1-1-1z" fill="none" stroke="#fff" stroke-width="2.4" stroke-linejoin="round"/><path d="M14 32V24h4" fill="none" stroke="#fde68a" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/><circle cx="25" cy="24" r="2.6" fill="#fde68a"/><path d="M18 24h4.4" stroke="#fde68a" stroke-width="2.2" stroke-linecap="round"/></svg><div class="bname"><span class="nm">A Better House Tracker</span><small>Floor Plans &amp; In-Wall Map</small><small class="by">by SeanwithanAI</small></div><span class="ver">v<span class="selfVer">2026-12-26 mk1</span></span></div>
       <div class="housesel"><select id="houseSel" aria-label="House"></select></div>
       <span id="storeChip" class="deskonly"></span>
       <button class="iconbtn" id="undoBtn" title="Undo (Ctrl+Z)" aria-label="Undo">↶</button>
@@ -268,7 +268,7 @@ dialog form{display:flex;flex-direction:column;max-height:90vh;margin:0}
   </div>
 </header>
 <main class="wrap" id="main"></main>
-<div class="wrap"><p class="appinfo"><b>A Better House Tracker</b> · Floor Plans &amp; In-Wall Map · Version <span class="selfVer">2026-12-19</span> · by SeanwithanAI</p></div>
+<div class="wrap"><p class="appinfo"><b>A Better House Tracker</b> · Floor Plans &amp; In-Wall Map · Version <span class="selfVer">2026-12-26 mk1</span> · by SeanwithanAI</p></div>
 <nav class="bnav" id="bnav" role="tablist"></nav>
 <div id="toast" role="status" aria-live="polite"></div>
 <input type="file" id="fileIn" hidden>
@@ -343,7 +343,7 @@ async function downloadBundle(o){
 /* ================= A Better House Tracker =================
    Floor plans, studs, cable/wire/pipe runs and equipment for a house, in 2D and 3D.
    Everything is measured in inches internally. */
-const APP_NAME = 'A Better House Tracker', APP_VERSION = '2026-12-19', APP_BY = 'SeanwithanAI';   // bump the version with every update
+const APP_NAME = 'A Better House Tracker', APP_VERSION = '2026-12-26 mk1', APP_BY = 'SeanwithanAI';   // bump the version with every update
 const FILE_BASE = APP_NAME.replace(/ /g, '-');
 const KEY = 'housetracker.v1';
 
@@ -2176,6 +2176,31 @@ function extState(h){
   return h.exterior;
 }
 function topFloor(h){ const fl = sortedFloors(h).filter(f => f.elev >= -24 && f.walls.some(w => w.ext)); return fl.length ? fl : sortedFloors(h).slice(-1); }
+/* walk-out site: a lower floor with outside walls, ground sloping down to one side (E.walkout = front/back/left/right) */
+function walkSite(h){
+  const E = extState(h);
+  if(E.site === 'flat') return null;
+  const top = topFloor(h), main = top[0] || sortedFloors(h).slice(-1)[0];
+  const lower = sortedFloors(h).filter(f => f !== main && f.elev < (main ? main.elev : 0) - 24 && f.walls.some(w => w.ext)).slice(-1)[0];
+  if(!lower || !main) return null;
+  let x0 = Infinity, y0 = Infinity, x1 = -Infinity, y1 = -Infinity;
+  for(const f of h.floors) for(const w of f.walls) if(w.ext){ x0 = Math.min(x0, w.x1, w.x2); x1 = Math.max(x1, w.x1, w.x2); y0 = Math.min(y0, w.y1, w.y2); y1 = Math.max(y1, w.y1, w.y2); }
+  // the low side is the one with the lower level's outside door, unless the house file says which
+  let found = null; for(const w of lower.walls) if(w.ext && (w.openings || []).some(o => o.type === 'door' || o.type === 'slider')){ const mx = (w.x1 + w.x2) / 2 - (x0 + x1) / 2, my = (w.y1 + w.y2) / 2 - (y0 + y1) / 2;
+    found = Math.abs(w.x2 - w.x1) >= Math.abs(w.y2 - w.y1) ? (my >= 0 ? 'front' : 'back') : (mx >= 0 ? 'right' : 'left'); break; }
+  if(E.site !== 'walkout' && !found) return null;
+  const side = ['front', 'back', 'left', 'right'].includes(E.walkout) ? E.walkout : found || 'front';
+  const low = lower.elev - 4, high = main.elev - 6;
+  const at = (x, y) => {
+    let t;
+    if(side === 'front') t = (y - y0) / ((y1 - y0) || 1);
+    else if(side === 'back') t = (y1 - y) / ((y1 - y0) || 1);
+    else if(side === 'right') t = (x - x0) / ((x1 - x0) || 1);
+    else t = (x1 - x) / ((x1 - x0) || 1);
+    return high + (low - high) * clamp(t, 0, 1);
+  };
+  return {floor: lower, main, side, low, high, at, x0, x1, y0, y1, top: lower.elev + lower.height, lake: E.lake === true || (E.site === 'walkout' && E.lake !== false)};
+}
 function autoRoofs(h){
   if(h.roofs.length) return h.roofs;
   const f = topFloor(h).slice(-1)[0]; let x0 = Infinity, y0 = Infinity, x1 = -Infinity, y1 = -Infinity;
@@ -2184,35 +2209,57 @@ function autoRoofs(h){
   return [{x0, y0, x1, y1, base:f.elev + f.height, pitch:6, ridge:(x1 - x0) >= (y1 - y0) ? 'x' : 'y', overhang:18}];
 }
 function extBuild(G, segBox, quad, tri){
-  const h = H(), E = extState(h), fls = topFloor(h), main = fls[0], grade = main.elev - 18;
+  const h = H(), E = extState(h), fls = topFloor(h), main = fls[0], WK = walkSite(h), grade = WK ? WK.low : main.elev - 18;
+  const grd = (x, y) => WK ? WK.at(x, y) : grade;
   let bx0 = Infinity, by0 = Infinity, bx1 = -Infinity, by1 = -Infinity;
   for(const f of h.floors) for(const w of f.walls) if(w.ext){ bx0 = Math.min(bx0, w.x1, w.x2); bx1 = Math.max(bx1, w.x1, w.x2); by0 = Math.min(by0, w.y1, w.y2); by1 = Math.max(by1, w.y1, w.y2); }
   const cx = (bx0 + bx1) / 2, cy = (by0 + by1) / 2, span = Math.max(bx1 - bx0, by1 - by0);
   // ground and driveway
-  segBox(G('#86a96a', 1), cx - span * 1.5, cy, cx + span * 1.5, cy, span * 3, grade - 6, grade);
+  if(WK){
+    const gnd = G('#86a96a', 1), sand = G('#cdbf9a', 1), wat = G('#3d7fa8', 1), wat2 = G('#4d93bd', 1);
+    const fb = WK.side === 'front' || WK.side === 'back';
+    const hiEdge = WK.side === 'front' ? WK.y0 : WK.side === 'back' ? WK.y1 : WK.side === 'right' ? WK.x0 : WK.x1;
+    const loEdge = WK.side === 'front' ? WK.y1 : WK.side === 'back' ? WK.y0 : WK.side === 'right' ? WK.x1 : WK.x0;
+    const s = Math.sign(loEdge - hiEdge) || 1, aFar = hiEdge - s * span * 9, shore = loEdge + s * 190, aEnd = loEdge + s * span * 9;
+    const hL0 = fb ? WK.x0 : WK.y0, hL1 = fb ? WK.x1 : WK.y1, L0 = hL0 - span * 9, L1 = hL1 + span * 9;
+    const P = (a, l, z) => fb ? [l, z, a] : [a, z, l];
+    quad(gnd, P(aFar, L0, WK.high), P(hiEdge, L0, WK.high), P(hiEdge, L1, WK.high), P(aFar, L1, WK.high));   // high lawn behind
+    for(const [la, lb] of [[L0, hL0], [hL1, L1]]) quad(gnd, P(hiEdge, la, WK.high), P(loEdge, la, WK.low), P(loEdge, lb, WK.low), P(hiEdge, lb, WK.high));   // slope beside the house
+    quad(gnd, P(loEdge, L0, WK.low), P(shore, L0, WK.low), P(shore, L1, WK.low), P(loEdge, L1, WK.low));   // low lawn down to the shore
+    if(WK.lake){
+      quad(sand, P(shore - s * 10, L0, WK.low - .5), P(shore, L0, WK.low - 1.5), P(shore, L1, WK.low - 1.5), P(shore - s * 10, L1, WK.low - .5));
+      quad(wat2, P(shore, L0, WK.low - 4), P(shore + s * 48, L0, WK.low - 4), P(shore + s * 48, L1, WK.low - 4), P(shore, L1, WK.low - 4));
+      quad(wat, P(shore + s * 48, L0, WK.low - 4), P(aEnd, L0, WK.low - 4), P(aEnd, L1, WK.low - 4), P(shore + s * 48, L1, WK.low - 4));
+      quad(G('#4f6f4c', 1), P(aEnd, L0, WK.low - 4), P(aEnd, L1, WK.low - 4), P(aEnd, L1, WK.low + 130), P(aEnd, L0, WK.low + 130));   // trees on the far shore
+    }
+  } else segBox(G('#86a96a', 1), cx - span * 1.5, cy, cx + span * 1.5, cy, span * 3, grade - 6, grade);
   const sid = G(E.siding, 1), trim = G(E.trim, 1), glass = G('#33495a', 1), door = G(E.door, 1), gdoor = G(E.garage, 1), conc = G('#a9a49c', 1);
   for(const f of h.floors){
-    const below = f.elev + f.height <= main.elev + 1 && f !== main;   // basement: only the foundation above grade shows
+    const walkLower = WK && f === WK.floor;
+    const below = !walkLower && f.elev + f.height <= main.elev + 1 && f !== main;   // basement: only the foundation above grade shows
     for(const w of f.walls){ if(!w.ext) continue;
       const F = wallFrame(w), mx = (w.x1 + w.x2) / 2, my = (w.y1 + w.y2) / 2, out = ((mx - cx) * F.nx + (my - cy) * F.ny) >= 0 ? 1 : -1;
-      if(below){ wallPieces(w, f.elev, f.elev + f.height + 1, (x1, y1, x2, y2, z0, z1) => { if(z1 > grade) segBox(conc, x1, y1, x2, y2, w.t + 1, Math.max(z0, grade), z1); }); }
+      if(below){ const gz = grd(mx, my); wallPieces(w, f.elev, f.elev + f.height + 1, (x1, y1, x2, y2, z0, z1) => { if(z1 > gz) segBox(conc, x1, y1, x2, y2, w.t + 1, Math.max(z0, gz), z1); }); }
       else {
         wallPieces(w, f.elev, f.elev + (w.height || f.height), (x1, y1, x2, y2, z0, z1) => segBox(sid, x1, y1, x2, y2, w.t, z0, z1));
         // a little foundation showing under the siding
-        if(f === main || f.elev <= main.elev + 1) segBox(conc, w.x1, w.y1, w.x2, w.y2, w.t + 1.5, grade, f.elev);
+        if(WK && f === main) segBox(sid, w.x1, w.y1, w.x2, w.y2, w.t, WK.top, f.elev);   // rim band over the walk-out level
+        else if(!walkLower && (f === main || f.elev <= main.elev + 1)) segBox(conc, w.x1, w.y1, w.x2, w.y2, w.t + 1.5, grd(mx, my), f.elev);
+        const lowr = fls[fls.indexOf(f) - 1]; if(lowr && f.elev - (lowr.elev + lowr.height) > .5) segBox(sid, w.x1, w.y1, w.x2, w.y2, w.t, lowr.elev + lowr.height, f.elev);   // joist band between floors
         // corner boards
         const straight = f.walls.some(q => q !== w && q.ext && [[q.x1, q.y1], [q.x2, q.y2]].some(([qx, qy]) => Math.abs(qx - w.x1) < 1 && Math.abs(qy - w.y1) < 1) && Math.abs((q.x2 - q.x1) * F.uy - (q.y2 - q.y1) * F.ux) < 1e-6 * Math.hypot(q.x2 - q.x1, q.y2 - q.y1) + .5);
         if(!straight) segBox(trim, w.x1 - F.ux * 1, w.y1 - F.uy * 1, w.x1 + F.ux * 4.5, w.y1 + F.uy * 4.5, w.t + 1.4, f.elev, f.elev + (w.height || f.height));   // no corner board where the wall carries straight on
       }
       if(!below) for(const o of w.openings || []){
-        const z0 = f.elev + o.sill, z1 = f.elev + o.sill + o.h; if(z1 <= grade) continue;
+        const [ox, oy] = F.at(o.u), gz = grd(ox, oy);
+        const z0 = f.elev + o.sill, z1 = f.elev + o.sill + o.h; if(z1 <= gz) continue;
         const face = out * (w.t / 2 + .6), at = (u, off) => { const [x, y] = F.at(u); return [x + F.nx * off, y + F.ny * off]; };
-        const box = (g, ua, ub, za, zb, off, th) => { const [x1, y1] = at(ua, off), [x2, y2] = at(ub, off); segBox(g, x1, y1, x2, y2, th, Math.max(za, grade), zb); };
+        const box = (g, ua, ub, za, zb, off, th) => { const [x1, y1] = at(ua, off), [x2, y2] = at(ub, off); segBox(g, x1, y1, x2, y2, th, Math.max(za, gz), zb); };
         const a = o.u - o.w / 2, b = o.u + o.w / 2;
         if(o.type === 'window' || o.type === 'slider'){
           box(glass, a, b, z0, z1, out * 1, 1.2);
-          if(o.type === 'window' && o.w > 30) box(trim, o.u - .75, o.u + .75, z0, z1, face * .9, 1);   // mullion
-          if(o.type === 'slider') box(trim, o.u - 1.5, o.u + 1.5, z0, z1, face * .9, 1.4);   // where the two panels meet
+          if(o.type === 'window' && o.w > 30){ const n = Math.max(2, Math.round(o.w / 36)); for(let k = 1; k < n; k++){ const m = a + o.w * k / n; box(trim, m - .75, m + .75, z0, z1, face * .9, 1); } }   // mullions
+          if(o.type === 'slider'){ const n = Math.max(2, Math.round(o.w / 40)); for(let k = 1; k < n; k++){ const m = a + o.w * k / n; box(trim, m - 1.5, m + 1.5, z0, z1, face * .9, 1.4); } }   // where the panels meet
         } else if(o.type === 'garage'){
           box(gdoor, a, b, z0, z1, out * (w.t / 2 - 1), 1.8);
           for(let k = 1; k < 4; k++) box(G(shade(E.garage, -.12), 1), a + 1, b - 1, z0 + k * o.h / 4 - .6, z0 + k * o.h / 4 + .6, out * (w.t / 2 - .2), .6);
@@ -2280,12 +2327,13 @@ function extBuild(G, segBox, quad, tri){
       const e = sp.e, wb = e.wallB + e.s * 4.5, [x, y] = e.XY(sp.a, wb), [gx, gy] = e.XY(sp.a, e.gb);
       const piped = sp.it && h.runs.some(r => r.from === sp.it.id || r.to === sp.it.id);   // a run from the downspout = a buried drain line
       segBox(gut, gx, gy, x, y, 3, e.z - 6, e.z - 3);
-      segBox(gut, x - 1.5, y, x + 1.5, y, 3, grade + (piped ? 0 : 7), e.z - 3);
-      if(piped) segBox(G('#3b3a37', 1), x - 2.6, y, x + 2.6, y, 5.2, grade, grade + 3);   // boot into the drain pipe
+      const gz = grd(x, y);
+      segBox(gut, x - 1.5, y, x + 1.5, y, 3, gz + (piped ? 0 : 7), e.z - 3);
+      if(piped) segBox(G('#3b3a37', 1), x - 2.6, y, x + 2.6, y, 5.2, gz, gz + 3);   // boot into the drain pipe
       else { const [kx, ky] = e.XY(sp.a, wb + e.s * 12), [sx, sy] = e.XY(sp.a, wb + e.s * 26);
-        segBox(gut, x, y, kx, ky, 3, grade + 4, grade + 7); segBox(conc, x, y, sx, sy, 11, grade, grade + 1.5); }   // elbow + splash block
+        segBox(gut, x, y, kx, ky, 3, gz + 4, gz + 7); segBox(conc, x, y, sx, sy, 11, gz, gz + 1.5); }   // elbow + splash block
     }
-    for(const it of h.items) if(it.type === 'popup'){ segBox(G('#2f5d34', 1), it.x - 3.5, it.y, it.x + 3.5, it.y, 7, grade, grade + 1.4); segBox(G('#1f3d23', 1), it.x - 1.6, it.y, it.x + 1.6, it.y, 3.2, grade + 1.4, grade + 1.8); }
+    for(const it of h.items) if(it.type === 'popup'){ const gz = grd(it.x, it.y); segBox(G('#2f5d34', 1), it.x - 3.5, it.y, it.x + 3.5, it.y, 7, gz, gz + 1.4); segBox(G('#1f3d23', 1), it.x - 1.6, it.y, it.x + 1.6, it.y, 3.2, gz + 1.4, gz + 1.8); }
   }
   // recessed soffit / porch-ceiling lights: a trim ring with the lens facing down
   for(const it of h.items){ if(it.type !== 'soffitlight') continue; const f = h.floors.find(x => x.id === it.f); if(!f) continue; const z = f.elev + (+it.z || f.height || 96);
@@ -2297,7 +2345,8 @@ function extBuild(G, segBox, quad, tri){
   for(const f of fls) for(const w of f.walls){ if(!w.ext) continue; const F = wallFrame(w), mx = (w.x1 + w.x2) / 2, my = (w.y1 + w.y2) / 2, out = ((mx - cx) * F.nx + (my - cy) * F.ny) >= 0 ? 1 : -1;
     const gs = (w.openings || []).filter(o => o.type === 'garage'); if(!gs.length) continue;
     const a = Math.min(...gs.map(o => o.u - o.w / 2)) - 24, b = Math.max(...gs.map(o => o.u + o.w / 2)) + 24, [x1, y1] = F.at(a), [x2, y2] = F.at(b), d = 360;
-    segBox(G('#8d8a85', 1), x1 + F.nx * out * d / 2, y1 + F.ny * out * d / 2, x2 + F.nx * out * d / 2, y2 + F.ny * out * d / 2, d, grade, grade + .8); }
+    const dgz = grd((x1 + x2) / 2 + F.nx * out * d / 2, (y1 + y2) / 2 + F.ny * out * d / 2);
+    segBox(G('#8d8a85', 1), x1 + F.nx * out * d / 2, y1 + F.ny * out * d / 2, x2 + F.nx * out * d / 2, y2 + F.ny * out * d / 2, d, dgz, dgz + .8); }
   // patio slab outside every patio (sliding) door, and a landing outside other outside doors
   for(const f of fls) for(const w of f.walls){ if(!w.ext) continue; const F = wallFrame(w), mx = (w.x1 + w.x2) / 2, my = (w.y1 + w.y2) / 2, out = ((mx - cx) * F.nx + (my - cy) * F.ny) >= 0 ? 1 : -1;
     for(const o of w.openings || []){ if(o.sill > 6 || !['slider', 'door'].includes(o.type)) continue;
@@ -2305,8 +2354,20 @@ function extBuild(G, segBox, quad, tri){
       if(f.walls.some(q => q !== w && q.ext && (() => { const ex = q.x2 - q.x1, ey = q.y2 - q.y1, den = dx * ey - dy * ex; if(Math.abs(den) < 1e-9) return false;
         const t = ((q.x1 - ox) * ey - (q.y1 - oy) * ex) / den, v = ((q.x1 - ox) * dy - (q.y1 - oy) * dx) / den; return t > 1 && v >= 0 && v <= 1; })())) continue;
       const pat = o.type === 'slider', ext = pat ? 48 : 12, d = pat ? 144 : 42, [x1, y1] = F.at(o.u - o.w / 2 - ext), [x2, y2] = F.at(o.u + o.w / 2 + ext), off = w.t / 2 + d / 2;
-      const top = pat ? Math.min(f.elev - 8, grade + 6) : grade + 6;
-      if(f.elev - grade > 2) segBox(conc, x1 + F.nx * out * off, y1 + F.ny * out * off, x2 + F.nx * out * off, y2 + F.ny * out * off, d, grade, top); } }
+      const pgz = grd(ox, oy), drop = f.elev - pgz;
+      if(WK && f !== WK.floor && drop > 48){   // a door high above the ground opens onto a deck
+        if(E.deck === false) continue;
+        const dd = 96, zt = f.elev - 1, wood = G('#8a6a48', 1), rail = G('#2f3133', 1), q = (u, off) => { const [x, y] = F.at(u); return [x + F.nx * out * (w.t / 2 + off), y + F.ny * out * (w.t / 2 + off)]; };
+        const ua = Math.max(0, o.u - o.w / 2 - 12), ub = Math.min(F.L, o.u + o.w / 2 + 12), bar = (g, p1, p2, th, z0, z1) => segBox(g, p1[0], p1[1], p2[0], p2[1], th, z0, z1);
+        bar(wood, q(ua, dd / 2), q(ub, dd / 2), dd, zt - 9, zt);
+        for(const u of [ua + 4, ub - 4]){ const p = q(u, dd - 6), pz = grd(p[0], p[1]); bar(wood, q(u - 3, dd - 6), q(u + 3, dd - 6), 6, pz, zt - 9); }
+        const run = (p1, p2) => { bar(rail, p1, p2, 2.5, zt + 35, zt + 37); for(const z of [6, 12, 18, 24, 30]) bar(rail, p1, p2, .5, zt + z, zt + z + .5);
+          const n = Math.max(1, Math.round(Math.hypot(p2[0] - p1[0], p2[1] - p1[1]) / 60)); for(let k = 0; k <= n; k++){ const x = p1[0] + (p2[0] - p1[0]) * k / n, y = p1[1] + (p2[1] - p1[1]) * k / n; segBox(rail, x - 1, y, x + 1, y, 2, zt, zt + 37); } };
+        run(q(ua + 1, dd - 1), q(ub - 1, dd - 1)); run(q(ua + 1, 0), q(ua + 1, dd - 1)); run(q(ub - 1, 0), q(ub - 1, dd - 1));
+        continue;
+      }
+      const top = (WK && f === WK.floor) ? f.elev - .5 : (pat ? Math.min(f.elev - 8, pgz + 6) : pgz + 6);
+      if(drop > 2 || (WK && f === WK.floor)) segBox(conc, x1 + F.nx * out * off, y1 + F.ny * out * off, x2 + F.nx * out * off, y2 + F.ny * out * off, d, pgz, top); } }
 }
 function shade(hex, k){ const c = hexRGB(hex).map(v => clamp(Math.round((v + k) * 255), 0, 255)); return '#' + c.map(v => v.toString(16).padStart(2, '0')).join(''); }
 function renderExterior(){
@@ -2324,7 +2385,10 @@ function renderExterior(){
         <div><div class="lbl" style="font-size:.8rem">Garage doors</div>${sw('garage', EXT_PRESETS.garage)}</div>
         <label style="display:flex;gap:8px;align-items:center;font-size:.9rem"><input type="checkbox" id="exLights"${E.lights ? ' checked' : ''} style="width:auto;margin:0"> Holiday lights on the eaves and porch</label>
         <label style="display:flex;gap:8px;align-items:center;font-size:.9rem"><input type="checkbox" id="exGut"${E.gutters !== false ? ' checked' : ''} style="width:auto;margin:0"> Gutters + downspouts</label>
-        <div class="row"><button class="btn sm" id="exFront">Front</button><button class="btn sm" id="exBack">Back</button><button class="btn sm" id="exPng">Save picture</button></div>
+        <div class="fr">${fld('Site', `<select id="exSite"><option value="flat"${!walkSite(h) ? ' selected' : ''}>Flat lot</option><option value="walkout"${walkSite(h) ? ' selected' : ''}>Slope + walk-out lower level</option></select>`)}</div>
+        <label style="display:flex;gap:8px;align-items:center;font-size:.9rem"><input type="checkbox" id="exLake"${walkSite(h) && walkSite(h).lake ? ' checked' : ''} style="width:auto;margin:0"> Lake / water on the low side</label>
+        <label style="display:flex;gap:8px;align-items:center;font-size:.9rem"><input type="checkbox" id="exDeck"${E.deck !== false ? ' checked' : ''} style="width:auto;margin:0"> Deck at doors high above the ground</label>
+        <div class="row"><button class="btn sm" id="exFront">${walkSite(h) ? 'Walk-out side' : 'Front'}</button><button class="btn sm" id="exBack">${walkSite(h) ? 'Uphill side' : 'Back'}</button><button class="btn sm" id="exPng">Save picture</button></div>
         <div class="fr">${fld('Roof pitch', `<select id="exPitch">${[4, 5, 6, 7, 8, 10, 12].map(p => `<option value="${p}"${(roofs[0] && roofs[0].pitch) == p ? ' selected' : ''}>${p}/12</option>`).join('')}</select>`)}${fld('Overhang', `<select id="exOh">${[12, 18, 24].map(p => `<option value="${p}"${(roofs[0] && (roofs[0].overhang ?? 18)) == p ? ' selected' : ''}>${p}″</option>`).join('')}</select>`)}</div>
         <p class="hint">${h.roofs.length ? h.roofs.length + ' roof section' + (h.roofs.length > 1 ? 's' : '') + ' from the house file.' : 'The roof is a simple gable over the outside walls.'} Windows and doors come from the Plan (tool: Door / window). A mock-up for picking colors, not a rendering of the final house.</p>
       </div></aside>
@@ -2343,6 +2407,9 @@ function renderExterior(){
   $('#exOh').onchange = e => roofSet('overhang', +e.target.value);
   $('#exLights').onchange = e => { E.lights = e.target.checked; save(); V3.dirty = true; V3.request(); };
   $('#exGut').onchange = e => { E.gutters = e.target.checked; save(); V3.dirty = true; V3.request(); };
+  $('#exSite').onchange = e => { E.site = e.target.value; if(E.site === 'walkout' && E.lake == null) E.lake = true; const cb = $('#exLake'); if(cb) cb.checked = E.site === 'walkout' && E.lake !== false; save(); renderExterior(); };
+  $('#exDeck').onchange = e => { E.deck = e.target.checked; save(); V3.dirty = true; V3.request(); };
+  $('#exLake').onchange = e => { E.lake = e.target.checked; save(); V3.dirty = true; V3.request(); };
   $('#exFront').onclick = () => { extCam(0.42); V3.request(); };
   $('#exBack').onclick = () => { extCam(Math.PI + 0.42); V3.request(); };
   $('#exPng').onclick = () => { V3.draw(); cv.toBlob(b => dl(b, FILE_BASE + '-outside-' + isoDay() + '.png')); };
@@ -2351,7 +2418,12 @@ function extCam(yaw){
   const h = H(); let x0 = Infinity, y0 = Infinity, x1 = -Infinity, y1 = -Infinity;
   for(const f of topFloor(h)) for(const w of f.walls) if(w.ext){ x0 = Math.min(x0, w.x1, w.x2); x1 = Math.max(x1, w.x1, w.x2); y0 = Math.min(y0, w.y1, w.y2); y1 = Math.max(y1, w.y1, w.y2); }
   if(x0 === Infinity){ x0 = 0; y0 = 0; x1 = 480; y1 = 360; }
-  Object.assign(V3.cam, {tx:(x0 + x1) / 2, ty:70, tz:(y0 + y1) / 2, dist:Math.max(x1 - x0, y1 - y0) * 1.0 + 140, yaw, pitch:0.2});
+  const WK = walkSite(h);
+  if(!WK){ Object.assign(V3.cam, {tx:(x0 + x1) / 2, ty:70, tz:(y0 + y1) / 2, dist:Math.max(x1 - x0, y1 - y0) * 1.0 + 140, yaw, pitch:0.2}); return; }
+  const cv = V3.cv, asp = cv && cv.clientWidth && cv.clientHeight ? cv.clientWidth / cv.clientHeight : 1.45, tn = Math.tan(Math.PI / 8);
+  const tops = autoRoofs(h).map(r => r.base + (r.ridge !== 'y' ? r.y1 - r.y0 : r.x1 - r.x0) / 2 * (r.pitch || 6) / 12), hi = Math.max(WK.main.elev + 96, ...tops);
+  const tall = (hi - WK.low) / 2, wide = ((x1 - x0) + (y1 - y0)) * .36 + 24, turn = {front:0, right:Math.PI / 2, back:Math.PI, left:-Math.PI / 2}[WK.side];
+  Object.assign(V3.cam, {tx:(x0 + x1) / 2, ty:(hi + WK.low) / 2, tz:(y0 + y1) / 2, dist:Math.max(tall / tn, wide / (tn * asp)) * 1.36 + Math.max(x1 - x0, y1 - y0) / 2, yaw:yaw + turn, pitch:0.2});
 }
 /* ---------- cost: doors and windows from the plan ---------- */
 const PRICE_OPEN = {'window:ext':[650, 160, 'Windows, ENERGY STAR (northern zone)'], 'window:int':[300, 120, 'Interior windows'], 'door:ext':[1000, 300, 'Exterior doors, insulated'],

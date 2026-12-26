@@ -4,7 +4,7 @@
 
 **Floor Plans & In-Wall Map: know where every cable, wire, pipe and stud is before you drill**
 
-![Version](https://img.shields.io/badge/version-2026--12--16-0E7490)
+![Version](https://img.shields.io/badge/version-2026--12--26_mk1-0E7490)
 ![Single file](https://img.shields.io/badge/single%20file-HTML-155E75)
 ![No account needed](https://img.shields.io/badge/no%20sign--up-required-334155)
 ![PageVault ready](https://img.shields.io/badge/PageVault-ready-2563eb)
@@ -121,7 +121,7 @@ The app is one self-contained `.html` file: no install, no account, nothing else
 
 ## Versioning
 
-Only the newest release is kept in the repo: `A-Better-House-Tracker-2026-12-19.html`. Each new release replaces it, and `docs/index.html` (what the web link opens) is updated to match. Your data isn't stored in the file, so moving to a new release keeps it (download a backup first to be safe).
+Only the newest release is kept in the repo: `A-Better-House-Tracker-2026-12-26-mk1.html`. Each new release replaces it, and `docs/index.html` (what the web link opens) is updated to match. Your data isn't stored in the file, so moving to a new release keeps it (download a backup first to be safe).
 
 Releases are named with their date. The first release of a day is just the date; later releases that same day add `mk1`, `mk2`, `mk3`… (the count starts over each day). The version is also shown inside the app.
 
@@ -129,6 +129,7 @@ Releases are named with their date. The first release of a day is just the date;
 
 | Version | Notes |
 |---|---|
+| **2026-12-26 mk1** | **Walk-out basements on the Outside tab.** A lower level with an outside door is now drawn with its siding, door and windows on ground that slopes down to it, instead of being hidden as foundation. New **Site** setting (flat lot, or slope with a walk-out lower level), optional **lake** on the low side, and a **deck** at doors high above the ground. The view buttons read **Walk-out side** and **Uphill side** on a sloped lot. Also: the gap in the siding between stacked floors is closed, and wide windows and patio doors show their panels. |
 | **2026-12-19** | **Gutters and drains.** The Outside tab draws K-style gutters along every eave and downspouts (turn them off with **Gutters + downspouts**). New **Downspout** and **Pop-up drain emitter** items: put downspouts on the plan to choose where they go, and draw a drain run from a downspout to an emitter to pipe the water away underground (the Outside tab then shows a boot into the ground instead of a splash block). Both are priced on the Cost tab and come with upkeep reminders. |
 | **2026-12-16** | **Building later?** A new card on the Cost tab shows what the house would cost if you build in 1, 3 or 5 years, or a year you choose. Set how fast material and labor prices rise each year, or pick Slow (3%/3%), Expected (5%/4%) or Fast (8%/6%). Quotes grow at the average of the two. The projections are also in the CSV. |
 | **2026-12-15 mk14** | New **Recessed soffit light** item for can lights set into the soffit or a porch ceiling. It shows under the eaves on the Outside tab and is priced as its own line on the Cost tab. |
