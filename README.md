@@ -4,7 +4,7 @@
 
 **Floor Plans & In-Wall Map: know where every cable, wire, pipe and stud is before you drill**
 
-![Version](https://img.shields.io/badge/version-2026--12--26_mk2-0E7490)
+![Version](https://img.shields.io/badge/version-2026--12--26%20mk3-0E7490)
 ![Single file](https://img.shields.io/badge/single%20file-HTML-155E75)
 ![No account needed](https://img.shields.io/badge/no%20sign--up-required-334155)
 ![PageVault ready](https://img.shields.io/badge/PageVault-ready-2563eb)
@@ -50,6 +50,7 @@ A Better House Tracker is a map of what's behind your drywall. Draw or trace you
 - A run can hold several cables or pipes (for example 2 × Cat6A to one jack), so lengths and costs count them all.
 - **Lists.** Materials to buy for each type (plus 10% slack), every run with its ends, floors and conduit, all equipment (filter by type, such as all outlets), and how many network runs are easy to upgrade (in conduit or with a pull string). Print it or download a CSV.
 - **Layers** for network, conduit, electrical, low voltage, water, drain and vent, gas, HVAC, structure, appliances & fixtures, cabinets & counters, and furniture.
+- **Ask AI about your data.** Tap **Ask AI**, pick an example question or write your own (like "What maintenance should I do next, and what matters most?"), and copy it with a short summary to paste into any AI chat. The address, floor plan, room names, brands and notes stay out, and so do cameras, locks and other security gear. You see the exact text first, and the app never sends it anywhere. Paste the answer back to see your real names again.
 - **Several houses.** Keep your current house and plan the next one. Duplicate a house to plan a remodel. **Add houses from a file** brings in a house someone shared with you (or one from a backup) without touching the ones you have.
 - **Undo and redo** for every change.
 - **Works on phones,** with a bottom tab bar, touch drawing and pinch to zoom. Wide plans turn on their side to fill the screen.
@@ -123,7 +124,7 @@ The app is one self-contained `.html` file: no install, no account, nothing else
 
 ## Versioning
 
-Only the newest release is kept in the repo: `A-Better-House-Tracker-2026-12-26-mk2.html`. Each new release replaces it, and `docs/index.html` (what the web link opens) is updated to match. Your data isn't stored in the file, so moving to a new release keeps it (download a backup first to be safe).
+Only the newest release is kept in the repo: `A-Better-House-Tracker-2026-12-26-mk3.html`. Each new release replaces it, and `docs/index.html` (what the web link opens) is updated to match. Your data isn't stored in the file, so moving to a new release keeps it (download a backup first to be safe).
 
 Releases are named with their date. The first release of a day is just the date; later releases that same day add `mk1`, `mk2`, `mk3`… (the count starts over each day). The version is also shown inside the app.
 
@@ -131,6 +132,7 @@ Releases are named with their date. The first release of a day is just the date;
 
 | Version | Notes |
 |---|---|
+| **2026-12-26 mk3** | **Ask AI about your data.** A new **Ask AI** button turns a question and a short summary of your data into text for any AI chat, with example questions to start from. The address, floor plan, room names, brands and notes stay out, and so do cameras, locks and other security gear. You choose what to share and see the exact text before you copy it. |
 | **2026-12-26 mk2** | **Move and resize rooms.** New **Rooms** tool on the Plan tab (tap **✎ Edit** first): drag a room onto another to swap their names, furniture, appliances and cabinets, or drag a wall or type a size to resize. Outlets, jacks and cable ends in a wall move with it. Outside walls, doors, windows and stairs block changes that won't work. **Ask for a change** in plain words, with a preview before anything is saved; harder requests can go to any AI by copy and paste, or to your own AI server. **Bigger plan on phones:** wide plans turn on their side, and the rows of buttons above the plan take much less space. |
 | **2026-12-26 mk1** | **Walk-out basements on the Outside tab.** A lower level with an outside door is now drawn with its siding, door and windows on ground that slopes down to it, instead of being hidden as foundation. New **Site** setting (flat lot, or slope with a walk-out lower level), optional **lake** on the low side, and a **deck** at doors high above the ground. The view buttons read **Walk-out side** and **Uphill side** on a sloped lot. Also: the gap in the siding between stacked floors is closed, and wide windows and patio doors show their panels. |
 | **2026-12-19** | **Gutters and drains.** The Outside tab draws K-style gutters along every eave and downspouts (turn them off with **Gutters + downspouts**). New **Downspout** and **Pop-up drain emitter** items: put downspouts on the plan to choose where they go, and draw a drain run from a downspout to an emitter to pipe the water away underground (the Outside tab then shows a boot into the ground instead of a splash block). Both are priced on the Cost tab and come with upkeep reminders. |
